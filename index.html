@@ -1,57 +1,950 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Syed Abdullah Imam</title>
-    <meta name="description" content="Syed Abdullah Imam is a very interesting mathematician. Studying computer science and mathematics at the University of North Texas, he has developed a reputation for being the coolest guy in town. His love for math is very analogous to the love that the famous mathematician G.H. Hardy had for the subject; it is the love of the abstractness of mathematical construction. Although Syed lacks proficiency in his cognitive ability to pursue mathematics, he is overwhelmed by the beauty of mathematics and hopes to one day find something of abstract utility.">
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-white">
-    <div class="flex flex-col justify-center items-center">
-
-    <!-- Main content with image and text -->
-    <div class="flex flex-col md:flex-row-reverse justify-center items-center mt-10 p-4 max-w-screen-sm mx-auto">
-        <div class="md:text-right text-center md:ml-6">
-            <h3 class="text-xl font-semibold mb-2 text-left">Syed Abdullah Imam</h3>
-            <p class="text-gray-700 text-left">
-                Hello I'm Syed, studying computer science and mathematics at the University of North Texas, 
-                I've grown to love mathematics, and it is to exercise that love, I work with computers. 
-                That is all which summarizes me.
-            </p>
-        </div>
-        <img src="images/abc.jpeg" alt="Well this was supposed to be an image." class="border border-md border-black w-36 h-auto mt-4 md:mt-0">
-    </div>
-
-    <!-- Section: What I do currently -->
-    <div class="p-4 mt-10 max-w-screen-sm mx-auto">
-        <h2 class="text-lg font-semibold"></h2>
-        <div class="mt-4">
-            <h3 class="text-md font-bold">Research</h3>
-            <ul class="list-disc list-inside text-gray-700 mt-2 space-y-1">
-                <li>Developing custom movement functionality for Boston Dynamics’ Spot using the SDK and Python</li>
-                <li>Working with XR spec to research probable applications of Augmented Reality with multiple devices</li>
-                <li>Benchmarking the Robustness of Deep Lane Detection to Corruptions, a computer vision problem</li>
-            </ul>
-
-            <h3 class="text-md font-bold mt-6">My Works</h3>
-            <p class="text-gray-700 mt-2">
-                Although most of my work is trivial, I believe this one, in particular, has some utility.
-                        </p>
-            <a href="https://dormpapi.com/" class="text-blue-500 hover:underline mt-1 block">dormpapi.com</a>
-            <p class="text-gray-700">
-            </p>
-        </div>
-    </div>
-    </div>
-    <div class="flex flex-col sm:flex-row justify-center items-center h-16 w-full mt-auto p-4">
-        <p class="mb-2 sm:mb-0 sm:mr-4">
-            <a href="https://github.com/malanaa" class="text-blue-500 underline hover:text-blue-700">Github</a>
-        </p>
-        <p class="mb-2 sm:mb-0 sm:ml-4 sm:mr-4">
-            <a href="https://www.linkedin.com/in/syedabdullahimam/" class="text-blue-500 underline hover:text-blue-700">LinkedIn</a>
-        </p>
-    </div>
+    <title>Syed Abdullah Imam | Computer Science & AI/ML Research</title>
+    <meta name="description" content="Portfolio of Syed Abdullah Imam, Computer Science student and AI/ML Research Assistant specializing in VR/AR development, machine learning, and innovative technology solutions.">
+    <meta name="keywords" content="Syed Abdullah Imam, Computer Science, AI, ML, VR, AR, Research, UNT, Python, C++, JavaScript, TypeScript">
+    <meta name="author" content="Syed Abdullah Imam">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://syedimam.work">
     
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:title" content="Syed Abdullah Imam | Computer Science & AI/ML Research">
+    <meta property="og:description" content="Portfolio of Syed Abdullah Imam, Computer Science student and AI/ML Research Assistant specializing in VR/AR development and machine learning.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://syedimam.work">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    animation: {
+                        'fade-in': 'fadeIn 1.2s ease-in-out',
+                        'slide-up': 'slideUp 0.8s ease-out',
+                        'float': 'float 6s ease-in-out infinite',
+                        'rotate-slow': 'rotate 20s linear infinite',
+                        'pulse-slow': 'pulse 4s ease-in-out infinite',
+                        'drift': 'drift 15s ease-in-out infinite',
+                        'shimmer': 'shimmer 3s ease-in-out infinite',
+                        'morph': 'morph 8s ease-in-out infinite',
+                        'wave': 'wave 10s ease-in-out infinite',
+                        'typewriter': 'typewriter 3.5s steps(40, end)',
+                        'blink': 'blink 0.7s infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(30px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '33%': { transform: 'translateY(-15px) rotate(120deg)' },
+                            '66%': { transform: 'translateY(10px) rotate(240deg)' },
+                        },
+                        drift: {
+                            '0%, 100%': { transform: 'translateX(0px) translateY(0px)' },
+                            '25%': { transform: 'translateX(20px) translateY(-10px)' },
+                            '50%': { transform: 'translateX(-15px) translateY(15px)' },
+                            '75%': { transform: 'translateX(10px) translateY(-5px)' },
+                        },
+                        shimmer: {
+                            '0%, 100%': { opacity: 1 },
+                            '50%': { opacity: 0.5 },
+                        },
+                        morph: {
+                            '0%, 100%': { borderRadius: '60% 40% 30% 70%/60% 30% 70% 40%' },
+                            '25%': { borderRadius: '30% 60% 70% 40%/50% 60% 30% 60%' },
+                            '50%': { borderRadius: '40% 60% 30% 70%/60% 40% 70% 30%' },
+                            '75%': { borderRadius: '60% 40% 70% 30%/40% 70% 30% 60%' },
+                        },
+                        wave: {
+                            '0%, 100%': { transform: 'rotate(0deg)' },
+                            '25%': { transform: 'rotate(7deg)' },
+                            '75%': { transform: 'rotate(-7deg)' },
+                        },
+                        typewriter: {
+                            '0%': { width: '0' },
+                            '100%': { width: '100%' }
+                        },
+                        blink: {
+                            '0%, 100%': { borderColor: 'transparent' },
+                            '50%': { borderColor: 'gray' }
+                        }
+                    },
+                    colors: {
+                        'gray': {
+                            50: '#fafafa',
+                            100: '#f5f5f5',
+                            200: '#e5e5e5',
+                            300: '#d4d4d4',
+                            400: '#a3a3a3',
+                            500: '#737373',
+                            600: '#525252',
+                            700: '#404040',
+                            800: '#262626',
+                            900: '#171717',
+                            950: '#0a0a0a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .typewriter {
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 2px solid;
+            animation: typewriter 3.5s steps(40, end), blink 0.7s infinite;
+        }
+        
+        @keyframes typewriter {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink {
+            from, to { border-color: transparent }
+            50% { border-color: #525252 }
+        }
+        
+        .blob {
+            animation: morph 8s ease-in-out infinite;
+        }
+        
+        .wave-text span {
+            display: inline-block;
+            animation: wave 10s ease-in-out infinite;
+            animation-delay: calc(.1s * var(--i));
+        }
+
+        /* Mobile-specific styles */
+        @media (max-width: 640px) {
+            .typewriter {
+                white-space: normal;
+                border-right: none;
+                animation: none;
+            }
+            
+            .wave-text span {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 min-h-screen relative overflow-x-hidden">
+    
+    <!-- Esoteric Background Elements - Hidden on very small screens -->
+    <div class="fixed inset-0 pointer-events-none z-0 hidden sm:block">
+        <!-- Mathematical symbols floating -->
+        <div class="absolute top-20 left-10 text-gray-200 text-2xl animate-drift opacity-30">∫</div>
+        <div class="absolute top-40 right-20 text-gray-200 text-xl animate-float opacity-20" style="animation-delay: 2s;">∂</div>
+        <div class="absolute bottom-40 left-20 text-gray-200 text-lg animate-pulse-slow opacity-25" style="animation-delay: 4s;">∇</div>
+        <div class="absolute top-60 left-1/4 text-gray-200 text-xl animate-drift opacity-20" style="animation-delay: 6s;">∑</div>
+        <div class="absolute bottom-60 right-1/4 text-gray-200 text-lg animate-float opacity-30" style="animation-delay: 8s;">∞</div>
+        <div class="absolute top-80 right-16 text-gray-200 text-xl animate-drift opacity-25" style="animation-delay: 3s;">λ</div>
+        <div class="absolute bottom-80 left-1/3 text-gray-200 text-lg animate-float opacity-20" style="animation-delay: 5s;">π</div>
+        <div class="absolute top-1/2 right-1/3 text-gray-200 text-xl animate-pulse-slow opacity-15" style="animation-delay: 7s;">θ</div>
+        
+        <!-- Geometric shapes -->
+        <div class="absolute top-32 right-10 w-16 h-16 border border-gray-200 rotate-45 animate-rotate-slow opacity-20"></div>
+        <div class="absolute bottom-32 left-16 w-12 h-12 bg-gray-200 rounded-full animate-pulse-slow opacity-15"></div>
+        <div class="absolute top-1/2 right-8 w-8 h-20 bg-gradient-to-b from-gray-200 to-transparent opacity-10 animate-drift"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-24 h-24 border border-gray-200 rounded-full animate-morph opacity-15"></div>
+        <div class="absolute top-1/3 left-20 w-10 h-10 bg-gray-200 opacity-10 animate-shimmer"></div>
+        
+        <!-- Binary patterns -->
+        <div class="absolute top-80 left-8 text-gray-200 text-xs opacity-10 font-mono animate-fade-in" style="animation-delay: 3s;">
+            01001000<br>01100101<br>01101100<br>01101100<br>01101111
+        </div>
+        <div class="absolute bottom-80 right-12 text-gray-200 text-xs opacity-10 font-mono animate-fade-in" style="animation-delay: 7s;">
+            01010111<br>01101111<br>01110010<br>01101100<br>01100100
+        </div>
+        <div class="absolute top-1/4 right-24 text-gray-200 text-xs opacity-10 font-mono animate-fade-in" style="animation-delay: 5s;">
+            01000001<br>01001001<br>01001101<br>01001100
+        </div>
+        
+        <!-- Circuit-like lines -->
+        <svg class="absolute top-0 left-0 w-full h-full opacity-5" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <pattern id="circuit" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse">
+                    <path d="M 10 10 L 90 10 L 90 90 L 10 90 Z" fill="none" stroke="#737373" stroke-width="0.5"/>
+                    <circle cx="50" cy="50" r="3" fill="#737373"/>
+                    <path d="M 50 10 L 50 40" stroke="#737373" stroke-width="0.5"/>
+                    <path d="M 50 60 L 50 90" stroke="#737373" stroke-width="0.5"/>
+                    <path d="M 10 50 L 40 50" stroke="#737373" stroke-width="0.5"/>
+                    <path d="M 60 50 L 90 50" stroke="#737373" stroke-width="0.5"/>
+                </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#circuit)"/>
+        </svg>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/80 backdrop-blur-md z-50 border-b border-gray-200" x-data="{ isOpen: false }">
+        <div class="max-w-7xl mx-auto px-3 sm:px-4 lg:px-8">
+            <div class="flex justify-between items-center py-3 sm:py-4">
+                <div class="text-lg sm:text-xl font-bold text-gray-900 tracking-tight">
+                    <span class="wave-text">
+                        <span style="--i:1">S</span>
+                        <span style="--i:2">y</span>
+                        <span style="--i:3">e</span>
+                        <span style="--i:4">d</span>
+                        <span style="--i:5" class="hidden xs:inline"> </span>
+                        <span style="--i:6" class="hidden xs:inline">I</span>
+                        <span style="--i:7" class="hidden xs:inline">m</span>
+                        <span style="--i:8" class="hidden xs:inline">a</span>
+                        <span style="--i:9" class="hidden xs:inline">m</span>
+                    </span>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex space-x-4 lg:space-x-8">
+                    <a href="#about" class="text-gray-600 hover:text-gray-900 transition-colors duration-300 font-medium text-sm lg:text-base">Education</a>
+                    <a href="#experience" class="text-gray-600 hover:text-gray-900 transition-colors duration-300 font-medium text-sm lg:text-base">Experience</a>
+                    <a href="#projects" class="text-gray-600 hover:text-gray-900 transition-colors duration-300 font-medium text-sm lg:text-base">Projects</a>
+                    <a href="#skills" class="text-gray-600 hover:text-gray-900 transition-colors duration-300 font-medium text-sm lg:text-base">Skills</a>
+                    <a href="#contact" class="text-gray-600 hover:text-gray-900 transition-colors duration-300 font-medium text-sm lg:text-base">Contact</a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button @click="isOpen = !isOpen" class="text-gray-900 p-2">
+                        <i class="fas fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation -->
+            <div x-show="isOpen" x-transition class="md:hidden pb-4">
+                <div class="flex flex-col space-y-3 px-2">
+                    <a href="#about" @click="isOpen = false" class="text-gray-600 hover:text-gray-900 transition-colors duration-300 py-2">Education</a>
+                    <a href="#experience" @click="isOpen = false" class="text-gray-600 hover:text-gray-900 transition-colors duration-300 py-2">Experience</a>
+                    <a href="#projects" @click="isOpen = false" class="text-gray-600 hover:text-gray-900 transition-colors duration-300 py-2">Projects</a>
+                    <a href="#skills" @click="isOpen = false" class="text-gray-600 hover:text-gray-900 transition-colors duration-300 py-2">Skills</a>
+                    <a href="#contact" @click="isOpen = false" class="text-gray-600 hover:text-gray-900 transition-colors duration-300 py-2">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center relative pt-16 sm:pt-20 z-10">
+        <div class="text-center max-w-4xl mx-auto px-3 sm:px-4">
+            <div class="animate-fade-in">
+                <h1 class="text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light mb-4 sm:mb-6 text-gray-900 tracking-tight leading-tight">
+                    Syed Abdullah <span class="font-normal block xs:inline">Imam</span>
+                </h1>
+                <div class="w-16 sm:w-24 h-px bg-gray-400 mx-auto mb-6 sm:mb-8 animate-slide-up"></div>
+                <p class="text-base xs:text-lg sm:text-xl md:text-2xl mb-6 sm:mb-8 text-gray-600 font-light typewriter mx-auto max-w-xl overflow-hidden px-2">
+                    Computer Science Student & AI/ML Research Assistant
+                </p>
+                <p class="text-sm xs:text-base sm:text-lg mb-8 sm:mb-12 text-gray-500 max-w-2xl mx-auto leading-relaxed px-2">
+                    Passionate about AI, VR/AR development, and creating innovative solutions that bridge technology and real-world applications. Currently pursuing an Honors Bachelor's degree with a 3.8 GPA while conducting cutting-edge research in autonomous robotics and immersive technologies.
+                </p>
+                <div class="flex flex-col xs:flex-row flex-wrap justify-center gap-3 sm:gap-4 mb-8 sm:mb-12 px-2">
+                    <a href="mailto:syedabdullahimam@my.unt.edu" class="bg-gray-900 hover:bg-gray-800 text-white px-6 sm:px-8 py-3 transition-all duration-300 transform hover:scale-105 font-medium tracking-wide text-sm sm:text-base">
+                        Get In Touch
+                    </a>
+                    <a href="https://github.com/Malanaa" target="_blank" class="border border-gray-300 hover:border-gray-900 hover:bg-gray-900 hover:text-white px-6 sm:px-8 py-3 transition-all duration-300 transform hover:scale-105 font-medium tracking-wide text-sm sm:text-base">
+                        View GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Blob shape - Hidden on small screens -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 w-32 h-32 sm:w-64 sm:h-64 bg-gray-100 opacity-30 blob -z-10 hidden sm:block"></div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-12 sm:py-16 lg:py-20 bg-white relative z-10">
+        <div class="max-w-6xl mx-auto px-3 sm:px-4">
+            <h2 class="text-2xl xs:text-3xl sm:text-4xl font-light text-center mb-8 sm:mb-12 lg:mb-16 text-gray-900 tracking-tight">
+                Education & Academic Excellence
+            </h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+                <div class="animate-slide-up">
+                    <h3 class="text-xl sm:text-2xl font-medium mb-4 sm:mb-6 text-gray-900">Academic Background</h3>
+                    <div class="bg-gray-50 p-4 sm:p-6 lg:p-8 border border-gray-200 hover:border-gray-300 transition-colors duration-300 group relative">
+                        <div class="absolute -top-2 -right-2 w-8 h-8 sm:w-12 sm:h-12 bg-gray-100 rounded-full opacity-0 group-hover:opacity-30 transition-opacity duration-500 blob hidden sm:block"></div>
+                        <h4 class="text-lg sm:text-xl font-medium mb-2 sm:mb-3 text-gray-900">University of North Texas</h4>
+                        <p class="text-gray-700 mb-1 sm:mb-2 font-medium text-sm sm:text-base">Honors Bachelor of Science in Computer Science</p>
+                        <p class="text-gray-600 mb-1 sm:mb-2 text-sm sm:text-base">Minor in Mathematics</p>
+                        <p class="text-gray-500 mb-2 sm:mb-3 text-xs sm:text-sm">Aug 2023 – May 2027 | Dallas, TX</p>
+                        <div class="flex items-center mb-3">
+                            <span class="text-gray-900 font-bold text-lg mr-2">3.8/4.0 GPA</span>
+                            <span class="bg-green-100 text-green-800 px-2 py-1 text-xs font-medium rounded">Dean's List</span>
+                        </div>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            Pursuing an interdisciplinary approach combining computer science fundamentals with advanced mathematical concepts, 
+                            focusing on AI/ML applications and research methodologies.
+                        </p>
+                    </div>
+                </div>
+                <div class="animate-slide-up">
+                    <h3 class="text-xl sm:text-2xl font-medium mb-4 sm:mb-6 text-gray-900">Advanced Coursework</h3>
+                    <div class="grid grid-cols-1 xs:grid-cols-2 gap-2 sm:gap-3">
+                        <div class="bg-gray-50 p-3 sm:p-4 border border-gray-200 text-xs sm:text-sm font-medium text-gray-700 hover:bg-gray-100 transition-colors duration-300 hover:scale-105 transform">
+                            <div class="flex items-center">
+                                <i class="fas fa-code text-gray-500 mr-2"></i>
+                                Data Structures
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 p-3 sm:p-4 border border-gray-200 text-xs sm:text-sm font-medium text-gray-700 hover:bg-gray-100 transition-colors duration-300 hover:scale-105 transform">
+                            <div class="flex items-center">
+                                <i class="fas fa-robot text-gray-500 mr-2"></i>
+                                Applied AI
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 p-3 sm:p-4 border border-gray-200 text-xs sm:text-sm font-medium text-gray-700 hover:bg-gray-100 transition-colors duration-300 hover:scale-105 transform">
+                            <div class="flex items-center">
+                                <i class="fas fa-language text-gray-500 mr-2"></i>
+                                Natural Language Processing
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 p-3 sm:p-4 border border-gray-200 text-xs sm:text-sm font-medium text-gray-700 hover:bg-gray-100 transition-colors duration-300 hover:scale-105 transform">
+                            <div class="flex items-center">
+                                <i class="fas fa-terminal text-gray-500 mr-2"></i>
+                                Systems Programming
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 p-3 sm:p-4 border border-gray-200 text-xs sm:text-sm font-medium text-gray-700 hover:bg-gray-100 transition-colors duration-300 hover:scale-105 transform">
+                            <div class="flex items-center">
+                                <i class="fas fa-shield-alt text-gray-500 mr-2"></i>
+                                Cybersecurity
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 p-3 sm:p-4 border border-gray-200 text-xs sm:text-sm font-medium text-gray-700 hover:bg-gray-100 transition-colors duration-300 hover:scale-105 transform">
+                            <div class="flex items-center">
+                                <i class="fas fa-calculator text-gray-500 mr-2"></i>
+                                Linear Algebra
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 p-3 sm:p-4 border border-gray-200 text-xs sm:text-sm font-medium text-gray-700 hover:bg-gray-100 transition-colors duration-300 hover:scale-105 transform">
+                            <div class="flex items-center">
+                                <i class="fas fa-function text-gray-500 mr-2"></i>
+                                Differential Equations
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 p-3 sm:p-4 border border-gray-200 text-xs sm:text-sm font-medium text-gray-700 hover:bg-gray-100 transition-colors duration-300 hover:scale-105 transform">
+                            <div class="flex items-center">
+                                <i class="fas fa-chart-bar text-gray-500 mr-2"></i>
+                                Advanced Statistics
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 p-3 sm:p-4 border border-gray-200 text-xs sm:text-sm font-medium text-gray-700 hover:bg-gray-100 transition-colors duration-300 hover:scale-105 transform">
+                            <div class="flex items-center">
+                                <i class="fas fa-infinity text-gray-500 mr-2"></i>
+                                Calculus I, II, III
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-12 sm:py-16 lg:py-20 bg-gray-50 relative z-10">
+        <div class="max-w-6xl mx-auto px-3 sm:px-4">
+            <h2 class="text-2xl xs:text-3xl sm:text-4xl font-light text-center mb-8 sm:mb-12 lg:mb-16 text-gray-900 tracking-tight">
+                Professional Experience & Research
+            </h2>
+            <div class="space-y-6 sm:space-y-8">
+                <!-- VR/AR Research Assistant -->
+                <div class="bg-white p-4 sm:p-6 lg:p-8 border border-gray-200 hover:border-gray-300 transition-all duration-300 transform hover:translate-y-[-2px] hover:shadow-lg group relative">
+                    <div class="absolute top-2 sm:top-4 right-2 sm:right-4 w-8 h-8 sm:w-16 sm:h-16 bg-gray-100 rounded-full opacity-0 group-hover:opacity-20 transition-opacity duration-500 blob hidden sm:block"></div>
+                    <div class="flex flex-col lg:flex-row lg:justify-between lg:items-start mb-4 sm:mb-6">
+                        <div>
+                            <h3 class="text-lg sm:text-xl font-medium text-gray-900 mb-1 flex items-center">
+                                <i class="fas fa-vr-cardboard text-gray-600 mr-3"></i>
+                                VR/AR Research Assistant
+                            </h3>
+                            <p class="text-gray-600 font-medium text-sm sm:text-base">xREZ Art + Science Lab</p>
+                        </div>
+                        <div class="text-gray-500 text-xs sm:text-sm mt-2 lg:mt-0 lg:text-right">
+                            <p class="font-medium">Sep 2024 – Present</p>
+                            <p>Denton, TX</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-2 sm:space-y-3 text-gray-700 text-sm sm:text-base mb-4">
+                        <li class="flex items-start"><span class="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-blue-400 rounded-full mr-2 sm:mr-3 mt-1.5 sm:mt-2 flex-shrink-0"></span>Developing cross-platform AR/VR applications in Unity using C# for immersive research simulations, focusing on UI/UX design and interactive experiences</li>
+                        <li class="flex items-start"><span class="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-blue-400 rounded-full mr-2 sm:mr-3 mt-1.5 sm:mt-2 flex-shrink-0"></span>Utilizing Mixed Reality Toolkit (MRTK), OpenXR, and Unity XR pipeline to ensure compatibility across multiple VR/AR devices</li>
+                        <li class="flex items-start"><span class="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-blue-400 rounded-full mr-2 sm:mr-3 mt-1.5 sm:mt-2 flex-shrink-0"></span>Implemented real-time data logging and integration with biosensors using Brainflow, C#, and Python for physiological monitoring</li>
+                        <li class="flex items-start"><span class="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-blue-400 rounded-full mr-2 sm:mr-3 mt-1.5 sm:mt-2 flex-shrink-0"></span>Designed and built dynamic user interfaces with Unity UI Toolkit, applying version control (Git) for iterative development</li>
+                    </ul>
+                    <div class="flex flex-wrap gap-2 mt-4">
+                        <span class="bg-blue-100 text-blue-800 px-2 py-1 text-xs font-medium rounded">Unity</span>
+                        <span class="bg-blue-100 text-blue-800 px-2 py-1 text-xs font-medium rounded">C#</span>
+                        <span class="bg-blue-100 text-blue-800 px-2 py-1 text-xs font-medium rounded">MRTK</span>
+                        <span class="bg-blue-100 text-blue-800 px-2 py-1 text-xs font-medium rounded">OpenXR</span>
+                        <span class="bg-blue-100 text-blue-800 px-2 py-1 text-xs font-medium rounded">Brainflow</span>
+                    </div>
+                </div>
+
+                <!-- AI/ML Research Assistant -->
+                <div class="bg-white p-4 sm:p-6 lg:p-8 border border-gray-200 hover:border-gray-300 transition-all duration-300 transform hover:translate-y-[-2px] hover:shadow-lg group relative">
+                    <div class="absolute top-2 sm:top-4 right-2 sm:right-4 w-8 h-8 sm:w-16 sm:h-16 bg-gray-100 rounded-full opacity-0 group-hover:opacity-20 transition-opacity duration-500 blob hidden sm:block"></div>
+                    <div class="flex flex-col lg:flex-row lg:justify-between lg:items-start mb-4 sm:mb-6">
+                        <div>
+                            <h3 class="text-lg sm:text-xl font-medium text-gray-900 mb-1 flex items-center">
+                                <i class="fas fa-robot text-gray-600 mr-3"></i>
+                                AI/ML Research Assistant
+                            </h3>
+                            <p class="text-gray-600 font-medium text-sm sm:text-base">Biomedical Engineering Department, UNT</p>
+                        </div>
+                        <div class="text-gray-500 text-xs sm:text-sm mt-2 lg:mt-0 lg:text-right">
+                            <p class="font-medium">Sep 2023 – Present</p>
+                            <p>Denton, TX</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-2 sm:space-y-3 text-gray-700 text-sm sm:text-base mb-4">
+                        <li class="flex items-start"><span class="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-green-400 rounded-full mr-2 sm:mr-3 mt-1.5 sm:mt-2 flex-shrink-0"></span>Developing AI-driven autonomous navigation for Boston Dynamics' Spot robot using advanced Lidar sensor integration and computer vision</li>
+                        <li class="flex items-start"><span class="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-green-400 rounded-full mr-2 sm:mr-3 mt-1.5 sm:mt-2 flex-shrink-0"></span>Optimized real-time motion planning algorithms with linear algebra and calculus for enhanced pathfinding efficiency and obstacle avoidance</li>
+                        <li class="flex items-start"><span class="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-green-400 rounded-full mr-2 sm:mr-3 mt-1.5 sm:mt-2 flex-shrink-0"></span>Leveraging machine learning models for human activity recognition and fall detection via gyroscopic data analysis and sensor fusion</li>
+                        <li class="flex items-start"><span class="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-green-400 rounded-full mr-2 sm:mr-3 mt-1.5 sm:mt-2 flex-shrink-0"></span>Contributing to research publication on robotic assistance for elderly care applications</li>
+                    </ul>
+                    <div class="flex flex-wrap gap-2 mt-4">
+                        <span class="bg-green-100 text-green-800 px-2 py-1 text-xs font-medium rounded">Python</span>
+                        <span class="bg-green-100 text-green-800 px-2 py-1 text-xs font-medium rounded">Machine Learning</span>
+                        <span class="bg-green-100 text-green-800 px-2 py-1 text-xs font-medium rounded">Computer Vision</span>
+                        <span class="bg-green-100 text-green-800 px-2 py-1 text-xs font-medium rounded">Robotics</span>
+                        <span class="bg-green-100 text-green-800 px-2 py-1 text-xs font-medium rounded">Lidar</span>
+                    </div>
+                </div>
+
+                <!-- Teaching and Research Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+                    <!-- iDTech Instructor -->
+                    <div class="bg-white p-4 sm:p-6 border border-gray-200 hover:border-gray-300 transition-all duration-300 transform hover:translate-y-[-2px] group relative">
+                        <div class="absolute top-1 sm:top-2 right-1 sm:right-2 w-6 h-6 sm:w-10 sm:h-10 bg-gray-100 rounded-full opacity-0 group-hover:opacity-20 transition-opacity duration-500 blob hidden sm:block"></div>
+                        <h3 class="text-base sm:text-lg font-medium text-gray-900 mb-2 flex items-center">
+                            <i class="fas fa-chalkboard-teacher text-gray-600 mr-2"></i>
+                            On Campus Instructor
+                        </h3>
+                        <p class="text-gray-600 mb-2 sm:mb-3 font-medium text-sm sm:text-base">iDTech | June 2025 – July 2025</p>
+                        <p class="text-gray-600 text-xs sm:text-sm leading-relaxed mb-3">
+                            Designed and taught comprehensive curriculum on programming fundamentals, Python for machine learning, 
+                            Java programming for Minecraft, and VR game development with Unity and Roblox Studio.
+                        </p>
+                        <ul class="space-y-1 text-xs text-gray-600">
+                            <li class="flex items-start"><span class="w-1 h-1 bg-gray-400 rounded-full mr-2 mt-1.5 flex-shrink-0"></span>Developed interactive simulation environments and coding exercises</li>
+                            <li class="flex items-start"><span class="w-1 h-1 bg-gray-400 rounded-full mr-2 mt-1.5 flex-shrink-0"></span>Led classroom activities and managed student teams</li>
+                            <li class="flex items-start"><span class="w-1 h-1 bg-gray-400 rounded-full mr-2 mt-1.5 flex-shrink-0"></span>Facilitated group collaboration and project-based learning</li>
+                        </ul>
+                        <div class="flex flex-wrap gap-1 mt-3">
+                            <span class="bg-purple-100 text-purple-800 px-2 py-1 text-xs font-medium rounded">Teaching</span>
+                            <span class="bg-purple-100 text-purple-800 px-2 py-1 text-xs font-medium rounded">Curriculum Design</span>
+                            <span class="bg-purple-100 text-purple-800 px-2 py-1 text-xs font-medium rounded">Unity</span>
+                        </div>
+                    </div>
+
+                    <!-- Differential Equations Research -->
+                    <div class="bg-white p-4 sm:p-6 border border-gray-200 hover:border-gray-300 transition-all duration-300 transform hover:translate-y-[-2px] group relative">
+                        <div class="absolute top-1 sm:top-2 right-1 sm:right-2 w-6 h-6 sm:w-10 sm:h-10 bg-gray-100 rounded-full opacity-0 group-hover:opacity-20 transition-opacity duration-500 blob hidden sm:block"></div>
+                        <h3 class="text-base sm:text-lg font-medium text-gray-900 mb-2 flex items-center">
+                            <i class="fas fa-function text-gray-600 mr-2"></i>
+                            Differential Equations Research Assistant
+                        </h3>
+                        <p class="text-gray-600 mb-2 sm:mb-3 font-medium text-sm sm:text-base">Mathematics Department, UNT | Feb 2025 – Present</p>
+                        <p class="text-gray-600 text-xs sm:text-sm leading-relaxed mb-3">
+                            Analyzing radial solutions to specific nonlinear partial differential equations (PDEs) and investigating 
+                            the existence of solutions outside of a disk domain.
+                        </p>
+                        <ul class="space-y-1 text-xs text-gray-600">
+                            <li class="flex items-start"><span class="w-1 h-1 bg-gray-400 rounded-full mr-2 mt-1.5 flex-shrink-0"></span>Developing computational models in Python to simulate PDE behavior</li>
+                            <li class="flex items-start"><span class="w-1 h-1 bg-gray-400 rounded-full mr-2 mt-1.5 flex-shrink-0"></span>Applying advanced mathematical analysis techniques</li>
+                            <li class="flex items-start"><span class="w-1 h-1 bg-gray-400 rounded-full mr-2 mt-1.5 flex-shrink-0"></span>Contributing to theoretical mathematics research</li>
+                        </ul>
+                        <div class="flex flex-wrap gap-1 mt-3">
+                            <span class="bg-orange-100 text-orange-800 px-2 py-1 text-xs font-medium rounded">Mathematics</span>
+                            <span class="bg-orange-100 text-orange-800 px-2 py-1 text-xs font-medium rounded">PDEs</span>
+                            <span class="bg-orange-100 text-orange-800 px-2 py-1 text-xs font-medium rounded">Python</span>
+                        </div>
+                    </div>
+
+                    <!-- ML Research Assistant -->
+                    <div class="bg-white p-4 sm:p-6 border border-gray-200 hover:border-gray-300 transition-all duration-300 transform hover:translate-y-[-2px] group relative lg:col-span-2">
+                        <div class="absolute top-1 sm:top-2 right-1 sm:right-2 w-6 h-6 sm:w-10 sm:h-10 bg-gray-100 rounded-full opacity-0 group-hover:opacity-20 transition-opacity duration-500 blob hidden sm:block"></div>
+                        <h3 class="text-base sm:text-lg font-medium text-gray-900 mb-2 flex items-center">
+                            <i class="fas fa-brain text-gray-600 mr-2"></i>
+                            Machine Learning Research Assistant
+                        </h3>
+                        <p class="text-gray-600 mb-2 sm:mb-3 font-medium text-sm sm:text-base">Computer Science Department, UNT | Aug 2024 – Dec 2024</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <p class="text-gray-600 text-xs sm:text-sm leading-relaxed mb-3">
+                                    Conducted advanced research on the robustness of CLRNet in lane detection under real-world corruptions, 
+                                    focusing on improving model reliability in autonomous driving applications.
+                                </p>
+                                <ul class="space-y-1 text-xs text-gray-600">
+                                    <li class="flex items-start"><span class="w-1 h-1 bg-gray-400 rounded-full mr-2 mt-1.5 flex-shrink-0"></span>Analyzed adversarial attacks on deep learning models</li>
+                                    <li class="flex items-start"><span class="w-1 h-1 bg-gray-400 rounded-full mr-2 mt-1.5 flex-shrink-0"></span>Developed resilience strategies for computer vision systems</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <ul class="space-y-1 text-xs text-gray-600">
+                                    <li class="flex items-start"><span class="w-1 h-1 bg-gray-400 rounded-full mr-2 mt-1.5 flex-shrink-0"></span>Conducted large-scale experiments to improve ML model generalization</li>
+                                    <li class="flex items-start"><span class="w-1 h-1 bg-gray-400 rounded-full mr-2 mt-1.5 flex-shrink-0"></span>Applied statistical analysis to evaluate model performance</li>
+                                    <li class="flex items-start"><span class="w-1 h-1 bg-gray-400 rounded-full mr-2 mt-1.5 flex-shrink-0"></span>Contributed to autonomous vehicle safety research</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-1 mt-3">
+                            <span class="bg-red-100 text-red-800 px-2 py-1 text-xs font-medium rounded">Deep Learning</span>
+                            <span class="bg-red-100 text-red-800 px-2 py-1 text-xs font-medium rounded">Computer Vision</span>
+                            <span class="bg-red-100 text-red-800 px-2 py-1 text-xs font-medium rounded">Adversarial ML</span>
+                            <span class="bg-red-100 text-red-800 px-2 py-1 text-xs font-medium rounded">Autonomous Driving</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-12 sm:py-16 lg:py-20 bg-white relative z-10">
+        <div class="max-w-6xl mx-auto px-3 sm:px-4">
+            <h2 class="text-2xl xs:text-3xl sm:text-4xl font-light text-center mb-8 sm:mb-12 lg:mb-16 text-gray-900 tracking-tight">
+                Featured Projects & Innovations
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Campus Marketplace -->
+                <div class="bg-gray-50 p-4 sm:p-6 lg:p-8 border border-gray-200 hover:border-gray-300 transition-all duration-300 transform hover:translate-y-[-4px] hover:shadow-lg group relative">
+                    <div class="absolute top-2 sm:top-4 right-2 sm:right-4 w-8 h-8 sm:w-16 sm:h-16 bg-gray-200 rounded-full opacity-0 group-hover:opacity-20 transition-opacity duration-500 blob hidden sm:block"></div>
+                    <div class="flex items-center mb-4 sm:mb-6">
+                        <div class="w-8 h-8 sm:w-12 sm:h-12 bg-gray-200 rounded-full flex items-center justify-center mr-3 sm:mr-4 group-hover:bg-gray-300 transition-colors duration-300">
+                            <i class="fas fa-shopping-cart text-gray-600 text-sm sm:text-lg"></i>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-medium text-gray-900">Campus Marketplace</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4 sm:mb-6 leading-relaxed text-sm sm:text-base">
+                        Full-stack marketplace platform engineered with Flask, MongoDB, and AWS, serving hundreds of active users 
+                        with optimized backend architecture handling thousands of concurrent requests with minimal latency.
+                    </p>
+                    <div class="mb-4">
+                        <h4 class="text-sm font-medium text-gray-900 mb-2">Key Features:</h4>
+                        <ul class="space-y-1 text-xs text-gray-600">
+                            <li class="flex items-start"><span class="w-1 h-1 bg-gray-400 rounded-full mr-2 mt-1.5 flex-shrink-0"></span>CI/CD pipelines with GitHub Actions</li>
+                            <li class="flex items-start"><span class="w-1 h-1 bg-gray-400 rounded-full mr-2 mt-1.5 flex-shrink-0"></span>Enhanced cloud infrastructure with Azure and Cloudflare</li>
+                            <li class="flex items-start"><span class="w-1 h-1 bg-gray-400 rounded-full mr-2 mt-1.5 flex-shrink-0"></span>Scalable architecture with load balancing</li>
+                        </ul>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 sm:gap-2 mb-4 sm:mb-6">
+                        <span class="bg-gray-200 text-gray-700 px-2 sm:px-3 py-1 text-xs font-medium tracking-wide">Flask</span>
+                        <span class="bg-gray-200 text-gray-700 px-2 sm:px-3 py-1 text-xs font-medium tracking-wide">MongoDB</span>
+                        <span class="bg-gray-200 text-gray-700 px-2 sm:px-3 py-1 text-xs font-medium tracking-wide">AWS S3</span>
+                        <span class="bg-gray-200 text-gray-700 px-2 sm:px-3 py-1 text-xs font-medium tracking-wide">Azure</span>
+                        <span class="bg-gray-200 text-gray-700 px-2 sm:px-3 py-1 text-xs font-medium tracking-wide">Cloudflare</span>
+                    </div>
+                    <a href="http://www.dormpapi.com" target="_blank" class="text-gray-900 hover:text-gray-600 transition-colors font-medium tracking-wide text-sm sm:text-base">
+                        View Live Site →
+                    </a>
+                </div>
+
+                <!-- Python Library -->
+                <div class="bg-gray-50 p-4 sm:p-6 lg:p-8 border border-gray-200 hover:border-gray-300 transition-all duration-300 transform hover:translate-y-[-4px] hover:shadow-lg group relative">
+                    <div class="absolute top-2 sm:top-4 right-2 sm:right-4 w-8 h-8 sm:w-16 sm:h-16 bg-gray-200 rounded-full opacity-0 group-hover:opacity-20 transition-opacity duration-500 blob hidden sm:block"></div>
+                    <div class="flex items-center mb-4 sm:mb-6">
+                        <div class="w-8 h-8 sm:w-12 sm:h-12 bg-gray-200 rounded-full flex items-center justify-center mr-3 sm:mr-4 group-hover:bg-gray-300 transition-colors duration-300">
+                            <i class="fab fa-python text-gray-600 text-sm sm:text-lg"></i>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-medium text-gray-900">PySheetSQL</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4 sm:mb-6 leading-relaxed text-sm sm:text-base">
+                        Open-source Python library for SQL-like operations on Google Sheets, published to PyPI with comprehensive 
+                        documentation and optimized query execution for large datasets.
+                    </p>
+                    <div class="mb-4">
+                        <h4 class="text-sm font-medium text-gray-900 mb-2">Technical Highlights:</h4>
+                        <ul class="space-y-1 text-xs text-gray-600">
+                            <li class="flex items-start"><span class="w-1 h-1 bg-gray-400 rounded-full mr-2 mt-1.5 flex-shrink-0"></span>Optimized data retrieval and query execution</li>
+                            <li class="flex items-start"><span class="w-1 h-1 bg-gray-400 rounded-full mr-2 mt-1.5 flex-shrink-0"></span>Comprehensive documentation and examples</li>
+                            <li class="flex items-start"><span class="w-1 h-1 bg-gray-400 rounded-full mr-2 mt-1.5 flex-shrink-0"></span>Published to PyPI for easy installation</li>
+                        </ul>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 sm:gap-2 mb-4 sm:mb-6">
+                        <span class="bg-gray-200 text-gray-700 px-2 sm:px-3 py-1 text-xs font-medium tracking-wide">Python</span>
+                        <span class="bg-gray-200 text-gray-700 px-2 sm:px-3 py-1 text-xs font-medium tracking-wide">Google Sheets API</span>
+                        <span class="bg-gray-200 text-gray-700 px-2 sm:px-3 py-1 text-xs font-medium tracking-wide">PyPI</span>
+                    </div>
+                    <a href="https://github.com/Malanaa/pysheetsql" target="_blank" class="text-gray-900 hover:text-gray-600 transition-colors font-medium tracking-wide text-sm sm:text-base">
+                        View on GitHub →
+                    </a>
+                </div>
+
+                <!-- Neural Network -->
+                <div class="bg-gray-50 p-4 sm:p-6 lg:p-8 border border-gray-200 hover:border-gray-300 transition-all duration-300 transform hover:translate-y-[-4px] hover:shadow-lg group relative md:col-span-2 xl:col-span-1">
+                    <div class="absolute top-2 sm:top-4 right-2 sm:right-4 w-8 h-8 sm:w-16 sm:h-16 bg-gray-200 rounded-full opacity-0 group-hover:opacity-20 transition-opacity duration-500 blob hidden sm:block"></div>
+                    <div class="flex items-center mb-4 sm:mb-6">
+                        <div class="w-8 h-8 sm:w-12 sm:h-12 bg-gray-200 rounded-full flex items-center justify-center mr-3 sm:mr-4 group-hover:bg-gray-300 transition-colors duration-300">
+                            <i class="fas fa-brain text-gray-600 text-sm sm:text-lg"></i>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-medium text-gray-900">Akira Neural Network</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4 sm:mb-6 leading-relaxed text-sm sm:text-base">
+                        Multi-layer neural network built from scratch in Python/NumPy for handwritten digit classification (MNIST), 
+                        featuring custom layers, activation functions, and manual forward/backward propagation.
+                    </p>
+                    <div class="mb-4">
+                        <h4 class="text-sm font-medium text-gray-900 mb-2">Implementation Details:</h4>
+                        <ul class="space-y-1 text-xs text-gray-600">
+                            <li class="flex items-start"><span class="w-1 h-1 bg-gray-400 rounded-full mr-2 mt-1.5 flex-shrink-0"></span>Custom implementation without external ML libraries</li>
+                            <li class="flex items-start"><span class="w-1 h-1 bg-gray-400 rounded-full mr-2 mt-1.5 flex-shrink-0"></span>JSON-based system for saving/loading architectures</li>
+                            <li class="flex items-start"><span class="w-1 h-1 bg-gray-400 rounded-full mr-2 mt-1.5 flex-shrink-0"></span>Performance evaluation and visualization</li>
+                        </ul>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 sm:gap-2 mb-4 sm:mb-6">
+                        <span class="bg-gray-200 text-gray-700 px-2 sm:px-3 py-1 text-xs font-medium tracking-wide">Python</span>
+                        <span class="bg-gray-200 text-gray-700 px-2 sm:px-3 py-1 text-xs font-medium tracking-wide">NumPy</span>
+                        <span class="bg-gray-200 text-gray-700 px-2 sm:px-3 py-1 text-xs font-medium tracking-wide">Pandas</span>
+                        <span class="bg-gray-200 text-gray-700 px-2 sm:px-3 py-1 text-xs font-medium tracking-wide">Matplotlib</span>
+                    </div>
+                    <a href="https://github.com/Malanaa/akira" target="_blank" class="text-gray-900 hover:text-gray-600 transition-colors font-medium tracking-wide text-sm sm:text-base">
+                        View on GitHub →
+                    </a>
+                </div>
+            </div>
+
+            <!-- Publications -->
+            <div class="mt-12 sm:mt-16 lg:mt-20">
+                <h3 class="text-xl sm:text-2xl font-light text-center mb-6 sm:mb-8 text-gray-900">Research Publications</h3>
+                <div class="bg-gray-50 p-4 sm:p-6 lg:p-8 border border-gray-200 max-w-4xl mx-auto hover:border-gray-300 transition-colors duration-300 group relative">
+                    <div class="absolute top-2 sm:top-4 right-2 sm:right-4 w-8 h-8 sm:w-16 sm:h-16 bg-gray-200 rounded-full opacity-0 group-hover:opacity-20 transition-opacity duration-500 blob hidden sm:block"></div>
+                    <div class="flex items-center mb-3 sm:mb-4">
+                        <div class="w-6 h-6 sm:w-10 sm:h-10 bg-gray-200 rounded-full flex items-center justify-center mr-3 sm:mr-4">
+                            <i class="fas fa-file-alt text-gray-600 text-sm sm:text-base"></i>
+                        </div>
+                        <h4 class="text-base sm:text-lg font-medium text-gray-900">A Robotic Dog Payload for the Elderly</h4>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <p class="text-gray-600 mb-1 sm:mb-2 font-medium text-sm sm:text-base">IMECE 2024 Conference</p>
+                            <p class="text-gray-500 text-xs sm:text-sm mb-3">
+                                <a href="https://doi.org/10.1115/IMECE2024-138030" target="_blank" class="hover:text-gray-900 transition-colors">
+                                    DOI: 10.1115/IMECE2024-138030
+                                </a>
+                            </p>
+                        </div>
+                        <div>
+                            <p class="text-gray-600 text-xs sm:text-sm leading-relaxed">
+                                Research contribution focusing on autonomous robotic assistance for elderly care, 
+                                integrating AI-driven navigation and human activity recognition systems.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mt-4">
+                        <span class="bg-blue-100 text-blue-800 px-2 py-1 text-xs font-medium rounded">Robotics</span>
+                        <span class="bg-blue-100 text-blue-800 px-2 py-1 text-xs font-medium rounded">AI/ML</span>
+                        <span class="bg-blue-100 text-blue-800 px-2 py-1 text-xs font-medium rounded">Healthcare</span>
+                        <span class="bg-blue-100 text-blue-800 px-2 py-1 text-xs font-medium rounded">Autonomous Systems</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-12 sm:py-16 lg:py-20 bg-gray-50 relative z-10">
+        <div class="max-w-6xl mx-auto px-3 sm:px-4">
+            <h2 class="text-2xl xs:text-3xl sm:text-4xl font-light text-center mb-8 sm:mb-12 lg:mb-16 text-gray-900 tracking-tight">
+                Technical Skills & Expertise
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
+                <!-- Programming Languages -->
+                <div class="bg-white p-4 sm:p-6 lg:p-8 border border-gray-200 hover:border-gray-300 transition-all duration-300 group relative">
+                    <div class="absolute top-2 sm:top-4 right-2 sm:right-4 w-6 h-6 sm:w-12 sm:h-12 bg-gray-100 rounded-full opacity-0 group-hover:opacity-20 transition-opacity duration-500 blob hidden sm:block"></div>
+                    <h3 class="text-lg sm:text-xl font-medium mb-4 sm:mb-6 text-gray-900 flex items-center">
+                        <i class="fas fa-code mr-2 sm:mr-3 text-gray-600 text-sm sm:text-base"></i>Languages
+                    </h3>
+                    <div class="flex flex-wrap gap-1.5 sm:gap-2">
+                        <span class="bg-gray-100 text-gray-700 px-2 sm:px-3 py-1 text-xs font-medium tracking-wide">Python</span>
+                        <span class="bg-gray-100 text-gray-700 px-2 sm:px-3 py-1 text-xs font-medium tracking-wide">C/C++</span>
+                        <span class="bg-gray-100 text-gray-700 px-2 sm:px-3 py-1 text-xs font-medium tracking-wide">Java</span>
+                        <span class="bg-gray-100 text-gray-700 px-2 sm:px-3 py-1 text-xs font-medium tracking-wide">JavaScript</span>
+                        <span class="bg-gray-100 text-gray-700 px-2 sm:px-3 py-1 text-xs font-medium tracking-wide">TypeScript</span>
+                        <span class="bg-gray-100 text-gray-700 px-2 sm:px-3 py-1 text-xs font-medium tracking-wide">C#</span>
+                        <span class="bg-gray-100 text-gray-700 px-2 sm:px-3 py-1 text-xs font-medium tracking-wide">HTML</span>
+                        <span class="bg-gray-100 text-gray-700 px-2 sm:px-3 py-1 text-xs font-medium tracking-wide">CSS</span>
+                        <span class="bg-gray-100 text-gray-700 px-2 sm:px-3 py-1 text-xs font-medium tracking-wide">SQL</span>
+                    </div>
+                </div>
+
+                <!-- Frameworks & Libraries -->
+                <div class="bg-white p-4 sm:p-6 lg:p-8 border border-gray-200 hover:border-gray-300 transition-all duration-300 group relative">
+                    <div class="absolute top-2 sm:top-4 right-2 sm:right-4 w-6 h-6 sm:w-12 sm:h-12 bg-gray-100 rounded-full opacity-0 group-hover:opacity-20 transition-opacity duration-500 blob hidden sm:block"></div>
+                    <h3 class="text-lg sm:text-xl font-medium mb-4 sm:mb-6 text-gray-900 flex items-center">
+                        <i class="fas fa-layer-group mr-2 sm:mr-3 text-gray-600 text-sm sm:text-base"></i>Frameworks
+                    </h3>
+                    <div class="flex flex-wrap gap-1.5 sm:gap-2">
+                        <span class="bg-gray-100 text-gray-700 px-2 sm:px-3 py-1 text-xs font-medium tracking-wide">Flask</span>
+                        <span class="bg-gray-100 text-gray-700 px-2 sm:px-3 py-1 text-xs font-medium tracking-wide">Django</span>
+                        <span class="bg-gray-100 text-gray-700 px-2 sm:px-3 py-1 text-xs font-medium tracking-wide">React</span>
+                        <span class="bg-gray-100 text-gray-700 px-2 sm:px-3 py-1 text-xs font-medium tracking-wide">React Native</span>
+                        <span class="bg-gray-100 text-gray-700 px-2 sm:px-3 py-1 text-xs font-medium tracking-wide">TensorFlow</span>
+                        <span class="bg-gray-100 text-gray-700 px-2 sm:px-3 py-1 text-xs font-medium tracking-wide">OpenCV</span>
+                        <span class="bg-gray-100 text-gray-700 px-2 sm:px-3 py-1 text-xs font-medium tracking-wide">Tailwind CSS</span>
+                        <span class="bg-gray-100 text-gray-700 px-2 sm:px-3 py-1 text-xs font-medium tracking-wide">Expo</span>
+                    </div>
+                </div>
+
+                <!-- Tools & Technologies -->
+                <div class="bg-white p-4 sm:p-6 lg:p-8 border border-gray-200 hover:border-gray-300 transition-all duration-300 group relative">
+                    <div class="absolute top-2 sm:top-4 right-2 sm:right-4 w-6 h-6 sm:w-12 sm:h-12 bg-gray-100 rounded-full opacity-0 group-hover:opacity-20 transition-opacity duration-500 blob hidden sm:block"></div>
+                    <h3 class="text-lg sm:text-xl font-medium mb-4 sm:mb-6 text-gray-900 flex items-center">
+                        <i class="fas fa-tools mr-2 sm:mr-3 text-gray-600 text-sm sm:text-base"></i>Tools
+                    </h3>
+                    <div class="flex flex-wrap gap-1.5 sm:gap-2">
+                        <span class="bg-gray-100 text-gray-700 px-2 sm:px-3 py-1 text-xs font-medium tracking-wide">Git</span>
+                        <span class="bg-gray-100 text-gray-700 px-2 sm:px-3 py-1 text-xs font-medium tracking-wide">GitHub</span>
+                        <span class="bg-gray-100 text-gray-700 px-2 sm:px-3 py-1 text-xs font-medium tracking-wide">Docker</span>
+                        <span class="bg-gray-100 text-gray-700 px-2 sm:px-3 py-1 text-xs font-medium tracking-wide">AWS</span>
+                        <span class="bg-gray-100 text-gray-700 px-2 sm:px-3 py-1 text-xs font-medium tracking-wide">Azure</span>
+                        <span class="bg-gray-100 text-gray-700 px-2 sm:px-3 py-1 text-xs font-medium tracking-wide">GCP</span>
+                        <span class="bg-gray-100 text-gray-700 px-2 sm:px-3 py-1 text-xs font-medium tracking-wide">Unity</span>
+                        <span class="bg-gray-100 text-gray-700 px-2 sm:px-3 py-1 text-xs font-medium tracking-wide">MongoDB</span>
+                    </div>
+                </div>
+
+                <!-- Specialized Libraries & Core Skills -->
+                <div class="bg-white p-4 sm:p-6 lg:p-8 border border-gray-200 hover:border-gray-300 transition-all duration-300 group relative sm:col-span-2 xl:col-span-1">
+                    <div class="absolute top-2 sm:top-4 right-2 sm:right-4 w-6 h-6 sm:w-12 sm:h-12 bg-gray-100 rounded-full opacity-0 group-hover:opacity-20 transition-opacity duration-500 blob hidden sm:block"></div>
+                    <h3 class="text-lg sm:text-xl font-medium mb-4 sm:mb-6 text-gray-900 flex items-center">
+                        <i class="fas fa-lightbulb mr-2 sm:mr-3 text-gray-600 text-sm sm:text-base"></i>Specialized
+                    </h3>
+                    <div class="space-y-3">
+                        <div>
+                            <h4 class="text-sm font-medium text-gray-900 mb-2">Libraries:</h4>
+                            <div class="flex flex-wrap gap-1 mb-3">
+                                <span class="bg-gray-100 text-gray-700 px-2 py-1 text-xs font-medium tracking-wide">NumPy</span>
+                                <span class="bg-gray-100 text-gray-700 px-2 py-1 text-xs font-medium tracking-wide">Pandas</span>
+                                <span class="bg-gray-100 text-gray-700 px-2 py-1 text-xs font-medium tracking-wide">Matplotlib</span>
+                                <span class="bg-gray-100 text-gray-700 px-2 py-1 text-xs font-medium tracking-wide">Brainflow</span>
+                                <span class="bg-gray-100 text-gray-700 px-2 py-1 text-xs font-medium tracking-wide">PyAutoGUI</span>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-medium text-gray-900 mb-2">Core Skills:</h4>
+                            <ul class="space-y-1 text-xs sm:text-sm">
+                                <li class="flex items-center text-gray-700"><span class="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-gray-400 rounded-full mr-2 sm:mr-3"></span>Team Collaboration</li>
+                                <li class="flex items-center text-gray-700"><span class="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-gray-400 rounded-full mr-2 sm:mr-3"></span>Problem Solving</li>
+                                <li class="flex items-center text-gray-700"><span class="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-gray-400 rounded-full mr-2 sm:mr-3"></span>Agile/Scrum</span>
+                                <li class="flex items-center text-gray-700"><span class="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-gray-400 rounded-full mr-2 sm:mr-3"></span>Project Management</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technical Proficiency Areas -->
+            <div class="mt-8 sm:mt-12">
+                <h3 class="text-xl sm:text-2xl font-light text-center mb-6 sm:mb-8 text-gray-900">Areas of Expertise</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                    <div class="bg-white p-4 sm:p-6 border border-gray-200 hover:border-gray-300 transition-all duration-300 text-center group">
+                        <i class="fas fa-brain text-2xl sm:text-3xl text-gray-600 mb-3 group-hover:text-gray-900 transition-colors"></i>
+                        <h4 class="text-sm sm:text-base font-medium text-gray-900 mb-2">Artificial Intelligence</h4>
+                        <p class="text-xs text-gray-600">Machine Learning, Deep Learning, Computer Vision</p>
+                    </div>
+                    <div class="bg-white p-4 sm:p-6 border border-gray-200 hover:border-gray-300 transition-all duration-300 text-center group">
+                        <i class="fas fa-vr-cardboard text-2xl sm:text-3xl text-gray-600 mb-3 group-hover:text-gray-900 transition-colors"></i>
+                        <h4 class="text-sm sm:text-base font-medium text-gray-900 mb-2">VR/AR Development</h4>
+                        <p class="text-xs text-gray-600">Unity, MRTK, OpenXR, Immersive Experiences</p>
+                    </div>
+                    <div class="bg-white p-4 sm:p-6 border border-gray-200 hover:border-gray-300 transition-all duration-300 text-center group">
+                        <i class="fas fa-robot text-2xl sm:text-3xl text-gray-600 mb-3 group-hover:text-gray-900 transition-colors"></i>
+                        <h4 class="text-sm sm:text-base font-medium text-gray-900 mb-2">Robotics</h4>
+                        <p class="text-xs text-gray-600">Autonomous Navigation, Sensor Integration, Control Systems</p>
+                    </div>
+                    <div class="bg-white p-4 sm:p-6 border border-gray-200 hover:border-gray-300 transition-all duration-300 text-center group">
+                        <i class="fas fa-globe text-2xl sm:text-3xl text-gray-600 mb-3 group-hover:text-gray-900 transition-colors"></i>
+                        <h4 class="text-sm sm:text-base font-medium text-gray-900 mb-2">Full-Stack Development</h4>
+                        <p class="text-xs text-gray-600">Web Applications, Cloud Infrastructure, DevOps</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+<section id="contact" class="py-12 sm:py-16 lg:py-20 bg-white relative z-10">
+    <div class="max-w-4xl mx-auto px-3 sm:px-4 text-center">
+        <h2 class="text-2xl xs:text-3xl sm:text-4xl font-light mb-6 sm:mb-8 text-gray-900 tracking-tight">
+            Let's Connect & Collaborate
+        </h2>
+        <div class="w-16 sm:w-24 h-px bg-gray-400 mx-auto mb-6 sm:mb-8"></div>
+        <p class="text-base sm:text-xl text-gray-600 mb-8 sm:mb-12 leading-relaxed px-2">
+            I'm always interested in discussing new opportunities, research collaborations, innovative projects, 
+            or exploring how AI and emerging technologies can solve real-world challenges.
+        </p>
+        
+        <!-- Centered contact links -->
+        <div class="flex flex-row xs:flex-row justify-center items-center gap-4 sm:gap-6 mb-8 sm:mb-12">
+            <a href="mailto:syedabdullahimam@my.unt.edu" class="bg-gray-50 p-4 sm:p-6 lg:p-8 border border-gray-200 hover:border-gray-300 transition-all duration-300 transform hover:translate-y-[-2px] group relative w-full xs:w-auto max-w-xs">
+                <div class="absolute top-2 sm:top-4 right-2 sm:right-4 w-6 h-6 sm:w-12 sm:h-12 bg-gray-100 rounded-full opacity-0 group-hover:opacity-20 transition-opacity duration-500 blob hidden sm:block"></div>
+                <i class="fas fa-envelope text-gray-600 text-lg sm:text-2xl mb-3 sm:mb-4 group-hover:animate-bounce"></i>
+                <p class="text-xs sm:text-sm text-gray-900 font-medium mb-1">Email</p>
+                <p class="text-xs text-gray-500 break-all">syedabdullahimam@my.unt.edu</p>
+            </a>
+            
+            <a href="https://linkedin.com/in/syedabdullahimam" target="_blank" class="bg-gray-50 p-4 sm:p-6 lg:p-8 border border-gray-200 hover:border-gray-300 transition-all duration-300 transform hover:translate-y-[-2px] group relative w-full xs:w-auto max-w-xs">
+                <div class="absolute top-2 sm:top-4 right-2 sm:right-4 w-6 h-6 sm:w-12 sm:h-12 bg-gray-100 rounded-full opacity-0 group-hover:opacity-20 transition-opacity duration-500 blob hidden sm:block"></div>
+                <i class="fab fa-linkedin text-gray-600 text-lg sm:text-2xl mb-3 sm:mb-4 group-hover:animate-bounce"></i>
+                <p class="text-xs sm:text-sm text-gray-900 font-medium mb-1">LinkedIn</p>
+                <p class="text-xs text-gray-500">syedabdullahimam</p>
+            </a>
+
+            <a href="https://github.com/Malanaa" target="_blank" class="bg-gray-50 p-4 sm:p-6 lg:p-8 border border-gray-200 hover:border-gray-300 transition-all duration-300 transform hover:translate-y-[-2px] group relative w-full xs:w-auto max-w-xs">
+                <div class="absolute top-2 sm:top-4 right-2 sm:right-4 w-6 h-6 sm:w-12 sm:h-12 bg-gray-100 rounded-full opacity-0 group-hover:opacity-20 transition-opacity duration-500 blob hidden sm:block"></div>
+                <i class="fab fa-github text-gray-600 text-lg sm:text-2xl mb-3 sm:mb-4 group-hover:animate-bounce"></i>
+                <p class="text-xs sm:text-sm text-gray-900 font-medium mb-1">GitHub</p>
+                <p class="text-xs text-gray-500">Malanaa</p>
+            </a>
+        </div>
+    </div>
+</section>
+
+    <!-- Footer -->
+    <footer class="py-6 sm:py-8 border-t border-gray-200 bg-gray-50 relative z-10">
+        <div class="max-w-6xl mx-auto px-3 sm:px-4 text-center">
+            <p class="text-gray-500 font-light text-xs sm:text-sm mb-2">
+                thanks for taking the time to go through all of that lol
+            </p>
+            <p class="text-gray-400 text-xs">
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scroll to top button -->
+    <button id="scrollToTop" class="fixed bottom-4 sm:bottom-8 right-4 sm:right-8 bg-gray-900 hover:bg-gray-800 text-white p-2 sm:p-3 transition-all duration-300 transform hover:scale-110 opacity-0 invisible z-50 text-sm sm:text-base" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Scroll to top functionality
+            window.addEventListener('scroll', function() {
+                const scrollToTopBtn = document.getElementById('scrollToTop');
+                if (window.pageYOffset > 300) {
+                    scrollToTopBtn.classList.remove('opacity-0', 'invisible');
+                    scrollToTopBtn.classList.add('opacity-100', 'visible');
+                } else {
+                    scrollToTopBtn.classList.add('opacity-0', 'invisible');
+                    scrollToTopBtn.classList.remove('opacity-100', 'visible');
+                }
+            });
+
+            // Add animation to elements when they come into view
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-slide-up');
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all sections
+            document.querySelectorAll('section > div').forEach(section => {
+                observer.observe(section);
+            });
+
+            // Parallax effect for esoteric elements (only on larger screens)
+            if (window.innerWidth >= 640) {
+                window.addEventListener('scroll', function() {
+                    const scrolled = window.pageYOffset;
+                    const parallaxElements = document.querySelectorAll('.fixed [class*="animate-"]');
+                    
+                    parallaxElements.forEach((element, index) => {
+                        const speed = 0.5 + (index * 0.1);
+                        element.style.transform = `translateY(${scrolled * speed}px)`;
+                    });
+                });
+
+                // Mouse movement effect for blob elements
+                document.addEventListener('mousemove', function(e) {
+                    const blobs = document.querySelectorAll('.blob');
+                    const mouseX = e.clientX;
+                    const mouseY = e.clientY;
+                    
+                    blobs.forEach((blob, index) => {
+                        const rect = blob.getBoundingClientRect();
+                        const blobX = rect.left + rect.width / 2;
+                        const blobY = rect.top + rect.height / 2;
+                        
+                        const distX = mouseX - blobX;
+                        const distY = mouseY - blobY;
+                        const distance = Math.sqrt(distX * distX + distY * distY);
+                        
+                        if (distance < 300) {
+                            const strength = Math.max(0, (300 - distance) / 300);
+                            const moveX = distX * strength * 0.03;
+                            const moveY = distY * strength * 0.03;
+                            blob.style.transform = `translate(${moveX}px, ${moveY}px)`;
+                        } else {
+                            blob.style.transform = 'translate(0, 0)';
+                        }
+                    });
+                });
+            }
+        });
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+    
+    <!-- Structured data for SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Syed Abdullah Imam",
+      "url": "https://syedimam.work",
+      "jobTitle": "Computer Science Student & AI/ML Research Assistant",
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "University of North Texas",
+        "sameAs": "https://www.unt.edu/"
+      },
+      "knowsAbout": ["Artificial Intelligence", "Machine Learning", "VR/AR Development", "Computer Science", "Mathematics", "Robotics", "Computer Vision"],
+      "email": "syedabdullahimam@my.unt.edu",
+      "sameAs": [
+        "https://linkedin.com/in/syedabdullahimam",
+        "https://github.com/Malanaa"
+      ]
+    }
+    </script>
 </body>
 </html>
