@@ -228,53 +228,20 @@
         </svg>
     </div>
 
-    <!-- Navigation -->
-    <nav class="fixed top-0 w-full bg-sepia-50/90 backdrop-blur-md z-50 border-b border-sepia-300" x-data="{ isOpen: false }">
-        <div class="max-w-7xl mx-auto px-3 sm:px-4 lg:px-8">
-            <div class="flex justify-between items-center py-3 sm:py-4">
-                <div class="text-lg sm:text-xl font-medium text-sepia-800 tracking-tight">
-                    <span class="wave-text font-serif">
-                        <span style="--i:1">S</span>
-                        <span style="--i:2">y</span>
-                        <span style="--i:3">e</span>
-                        <span style="--i:4">d</span>
-                        <span style="--i:5" class="hidden xs:inline"> </span>
-                        <span style="--i:6" class="hidden xs:inline">I</span>
-                        <span style="--i:7" class="hidden xs:inline">m</span>
-                        <span style="--i:8" class="hidden xs:inline">a</span>
-                        <span style="--i:9" class="hidden xs:inline">m</span>
-                    </span>
-                </div>
-                
-                <!-- Desktop Navigation -->
-                <div class="hidden md:flex space-x-4 lg:space-x-8">
-                    <a href="#about" class="text-sepia-700 hover:text-sepia-900 transition-colors duration-300 font-normal text-sm lg:text-base">Education</a>
-                    <a href="#experience" class="text-sepia-700 hover:text-sepia-900 transition-colors duration-300 font-normal text-sm lg:text-base">Experience</a>
-                    <a href="#projects" class="text-sepia-700 hover:text-sepia-900 transition-colors duration-300 font-normal text-sm lg:text-base">Projects</a>
-                    <a href="#skills" class="text-sepia-700 hover:text-sepia-900 transition-colors duration-300 font-normal text-sm lg:text-base">Skills</a>
-                    <a href="#contact" class="text-sepia-700 hover:text-sepia-900 transition-colors duration-300 font-normal text-sm lg:text-base">Contact</a>
-                </div>
-
-                <!-- Mobile menu button -->
-                <div class="md:hidden">
-                    <button @click="isOpen = !isOpen" class="text-sepia-900 p-2">
-                        <i class="fas fa-bars text-lg"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Mobile Navigation -->
-            <div x-show="isOpen" x-transition class="md:hidden pb-4">
-                <div class="flex flex-col space-y-3 px-2">
-                    <a href="#about" @click="isOpen = false" class="text-sepia-700 hover:text-sepia-900 transition-colors duration-300 py-2">Education</a>
-                    <a href="#experience" @click="isOpen = false" class="text-sepia-700 hover:text-sepia-900 transition-colors duration-300 py-2">Experience</a>
-                    <a href="#projects" @click="isOpen = false" class="text-sepia-700 hover:text-sepia-900 transition-colors duration-300 py-2">Projects</a>
-                    <a href="#skills" @click="isOpen = false" class="text-sepia-700 hover:text-sepia-900 transition-colors duration-300 py-2">Skills</a>
-                    <a href="#contact" @click="isOpen = false" class="text-sepia-700 hover:text-sepia-900 transition-colors duration-300 py-2">Contact</a>
-                </div>
+     <header class="border-b-2 py-6" style="border-color: #d4c5a9; background-color: #faf8f3;">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="flex items-center justify-between">
+                <h1 class="text-3xl font-bold" style="color: #65543f;">
+                    <a href="../index.html" class="hover:opacity-70 transition-opacity">._.</a>
+                </h1>
+                <nav class="flex gap-6 text-lg">
+                    <a href="../index.html" class="hover:opacity-70 transition-opacity" style="color: #7a9b76;">Home</a>
+                    <a href="articles/"font-semibold" style="color: #65543f;">Articles</a>
+                </nav>
             </div>
         </div>
-    </nav>
+    </header>
+
 
     <!-- Hero Section -->
     <section class="min-h-screen flex items-center justify-center relative pt-16 sm:pt-20 z-10">
