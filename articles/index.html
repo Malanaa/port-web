@@ -130,7 +130,7 @@
             resultsCount.textContent = `${articlesToRender.length} article${articlesToRender.length !== 1 ? 's' : ''} found`;
 
             container.innerHTML = articlesToRender.map(article => `
-            <a href>   
+            <a href="documents/${article.id}.html">   
             <article class="article-card p-6 rounded-lg border-2" style="background-color: #faf8f3; border-color: #d4c5a9;">
                     <div class="flex items-start justify-between mb-3">
                         <time class="mono text-sm opacity-60">${formatDate(article.date)}</time>
