@@ -1,0 +1,11 @@
+{
+  "name": "syed-imam-portfolio",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Interactive portfolio for Syed Abdullah Imam. Dependency-free, static, and deployable to GitHub Pages or Sites.",
+  "scripts": {
+    "dev": "python3 -m http.server 5173 --bind 127.0.0.1",
+    "build": "node scripts/build.mjs",
+    "check": "node --check assets/app.js && node --check scripts/build.mjs && python3 scripts/validate.py && node scripts/check-attractors.mjs"
+  }
+}
