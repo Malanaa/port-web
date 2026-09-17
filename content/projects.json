@@ -1,0 +1,104 @@
+{
+  "dormpapi": {
+    "title": "dormpapi",
+    "category": "01 / FULL STACK ENGINEERING",
+    "intro": "A college exclusive marketplace that grew from a personal project into a platform serving 500+ users.",
+    "heading": "From idea to infrastructure",
+    "details": [
+      "Built the application with Flask, MongoDB, and RESTful APIs.",
+      "Used AWS S3, Azure, and Cloudflare to support the cloud infrastructure.",
+      "Set up CI/CD pipelines for automated deployment and reliability."
+    ],
+    "tags": [
+      "Flask",
+      "MongoDB",
+      "AWS S3",
+      "Azure",
+      "Cloudflare"
+    ],
+    "url": "https://dormpapi.com/",
+    "link": "Visit dormpapi ↗"
+  },
+  "akira": {
+    "title": "Akira",
+    "category": "02 / MACHINE LEARNING",
+    "intro": "A handwritten digit classifier built from first principles, using Python and NumPy instead of an external machine learning framework.",
+    "heading": "Inside the network",
+    "details": [
+      "Implemented a multilayer neural network for MNIST digit classification.",
+      "Built custom layers and activation functions, with manual forward and backward propagation.",
+      "Used NumPy, pandas, and Matplotlib to work with data, computation, and visualization."
+    ],
+    "tags": [
+      "Python",
+      "NumPy",
+      "pandas",
+      "Matplotlib",
+      "MNIST"
+    ],
+    "url": "https://github.com/Malanaa/akira",
+    "link": "Explore the source ↗"
+  },
+  "spot": {
+    "title": "Intelligence in motion",
+    "category": "03 / ROBOTICS RESEARCH",
+    "intro": "Autonomous navigation and motion planning for Boston Dynamics Spot, with a focus on assistive applications for older adults.",
+    "heading": "Perception to action",
+    "details": [
+      "Working with LiDAR perception and SLAM localization for autonomous movement.",
+      "Exploring machine learning models for activity recognition and fall detection.",
+      "Building Python automation with the Boston Dynamics SDK and PyAutoGUI for scripted movement and rapid prototyping.",
+      "Contributed to “A Robotic Dog Payload for the Elderly,” presented at IMECE 2024."
+    ],
+    "tags": [
+      "Boston Dynamics Spot",
+      "Python",
+      "LiDAR",
+      "SLAM",
+      "Assistive robotics"
+    ],
+    "url": "https://doi.org/10.1115/IMECE2024-138030",
+    "link": "Read the publication ↗"
+  },
+  "xr": {
+    "title": "Beyond the screen",
+    "category": "04 / EXTENDED REALITY",
+    "intro": "Cross platform AR/VR research at xREZ Art + Science Lab, connecting real time physiological signals with immersive interactions.",
+    "heading": "The human becomes an input",
+    "details": [
+      "Built Unity experiences in C# with NASA collaboration.",
+      "Integrated BrainFlow C# bindings to process real time EEG biosignal streams.",
+      "Implemented signal detection pipelines for adaptive AR/VR interaction.",
+      "Created responsive interfaces with MRTK and OpenXR."
+    ],
+    "tags": [
+      "Unity",
+      "C#",
+      "BrainFlow",
+      "EEG",
+      "MRTK",
+      "OpenXR"
+    ],
+    "url": "https://www.linkedin.com/in/syedabdullahimam/",
+    "link": "Research background ↗"
+  },
+  "pysheetsql": {
+    "title": "PySheetSQL",
+    "category": "05 / OPEN SOURCE TOOLING",
+    "intro": "A Python library that brings SQL style operations to Google Sheets, making spreadsheet data accessible through a familiar query workflow.",
+    "heading": "A small tool for a recurring problem",
+    "details": [
+      "Built SQL style operations on top of the Google Sheets API.",
+      "Published the library to PyPI with documentation and examples.",
+      "Focused on data retrieval and query execution for spreadsheet workflows."
+    ],
+    "tags": [
+      "Python",
+      "Google Sheets API",
+      "PyPI",
+      "Open source"
+    ],
+    "url": "https://github.com/Malanaa/pysheetsql",
+    "link": "Explore the source ↗"
+  }
+}

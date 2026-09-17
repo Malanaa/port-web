@@ -9,6 +9,9 @@
     set(key, value) { try { localStorage.setItem(`syed:${key}`, value); } catch { /* Optional preferences remain in memory. */ } }
   };
   const savedTheme = preferences.get('theme');
+  const inkNames = ['ember', 'cobalt', 'moss'];
+  const savedInk = preferences.get('ink');
+  root.dataset.ink = inkNames.includes(savedInk) ? savedInk : 'ember';
   if (savedTheme === 'light' || savedTheme === 'dark') root.dataset.theme = savedTheme;
   let motionPaused = reducedMotion.matches || preferences.get('motion') === 'paused';
   let chaos = false;
@@ -23,12 +26,12 @@
   };
   const updateThemeButton = () => {
     const button = $('#theme-toggle');
-    const dark = root.dataset.theme !== 'light';
+    const dark = root.dataset.theme === 'dark';
     if (button) {
       button.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} theme`);
       $('span', button).textContent = dark ? 'Light mode' : 'Dark mode';
     }
-    $('meta[name="theme-color"]')?.setAttribute('content', dark ? '#10110f' : '#f3f4ec');
+    $('meta[name="theme-color"]')?.setAttribute('content', dark ? '#191a18' : '#f4f0e8');
   };
   const toggleTheme = () => {
     root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
@@ -47,7 +50,7 @@
     const toggle = $('#motion-toggle');
     toggle?.setAttribute('aria-pressed', String(motionPaused));
     if (toggle) $('span', toggle).textContent = motionPaused ? 'Resume motion' : 'Pause motion';
-    if ($('#simulation-status')) $('#simulation-status').textContent = motionPaused ? 'MOTION PAUSED' : 'LIVE EXPLORATION';
+    if ($('#simulation-status')) $('#simulation-status').textContent = motionPaused ? 'A MOMENT OF STILLNESS' : 'A STUDY IN CHAOS';
     scene?.refresh();
   };
   const toggleMotion = () => { motionPaused = !motionPaused; preferences.set('motion', motionPaused ? 'paused' : 'running'); syncMotion(); };
@@ -62,6 +65,13 @@
     notify(chaos ? 'Chaos engaged. Same equations. More energy.' : 'Back to a reasonable amount of chaos.');
   };
   $('#chaos-button')?.addEventListener('click', toggleChaos);
+  const cycleInk = () => {
+    root.dataset.ink = inkNames[(inkNames.indexOf(root.dataset.ink) + 1) % inkNames.length];
+    preferences.set('ink', root.dataset.ink);
+    scene?.refresh();
+    notify(`Ink study: ${root.dataset.ink}.`);
+  };
+  $('#ink-toggle')?.addEventListener('click', cycleInk);
   $$('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
   function updateClock() {
     const now = new Date();
@@ -158,12 +168,21 @@
     const ctx = canvas.getContext('2d');
     if (!ctx) { $('#simulation-status').textContent = 'CANVAS UNAVAILABLE'; return null; }
     let data = integrateAttractor(systems.lorenz);
+    let previousPoints = data.points.slice(), morphProgress = 1;
+    const projected = new Float32Array(data.points.length);
+    const displayed = data.points.slice();
     let width = 0, height = 0, frame = 0, angle = -.45, tilt = -.3, time = 0;
     let visible = true, last = 0, pointer = null, dirty = true;
     let colors;
     const refreshColors = () => {
       const styles = getComputedStyle(root);
-      colors = { accent: styles.getPropertyValue('--accent').trim(), line: styles.getPropertyValue('--line').trim(), muted: styles.getPropertyValue('--muted').trim() };
+      colors = {
+        accent: styles.getPropertyValue('--accent').trim(),
+        line: styles.getPropertyValue('--line').trim(),
+        muted: styles.getPropertyValue('--muted').trim(),
+        paper: styles.getPropertyValue('--bg').trim(),
+        inks: ['--art-one', '--art-two', '--art-three'].map(key => styles.getPropertyValue(key).trim())
+      };
     };
     function resize() {
       const bounds = canvas.getBoundingClientRect();
@@ -185,33 +204,47 @@
     }
     function draw() {
       ctx.clearRect(0, 0, width, height);
-      const radius = Math.min(width * .41, height * .30);
-      ctx.strokeStyle = colors.line; ctx.lineWidth = .6; ctx.globalAlpha = .6;
-      // A restrained orbital grid makes spatial orientation visible during rotation.
-      for (let ring = 1; ring <= 3; ring++) {
-        ctx.beginPath(); ctx.ellipse(width * .53, height * .405, radius * ring / 2.4, radius * ring / 5.8, -.25, 0, Math.PI * 2); ctx.stroke();
-      }
-      ctx.setLineDash([2, 5]);
-      ctx.beginPath(); ctx.moveTo(width * .53, 70); ctx.lineTo(width * .53, height * .73); ctx.stroke();
+      const radius = Math.min(width * .44, height * .32);
+      const cx = width * .53, cy = height * .405;
+      // Registration guides sit behind the phase portrait, like a plotted print.
+      ctx.strokeStyle = colors.line; ctx.lineWidth = .65; ctx.globalAlpha = .48;
+      ctx.beginPath(); ctx.arc(cx, cy, radius * 1.17, 0, Math.PI * 2); ctx.stroke();
+      ctx.setLineDash([2, 7]);
+      ctx.beginPath(); ctx.arc(cx, cy, radius * 1.29, 0, Math.PI * 2); ctx.stroke();
       ctx.setLineDash([]);
+      ctx.beginPath();
+      ctx.moveTo(cx - radius * 1.38, cy); ctx.lineTo(cx + radius * 1.38, cy);
+      ctx.moveTo(cx, cy - radius * 1.35); ctx.lineTo(cx, cy + radius * 1.35);
+      ctx.stroke();
       const points = data.points;
-      ctx.fillStyle = colors.accent;
-      // Depth buckets avoid thousands of canvas state changes per frame.
-      const buckets = Array.from({ length: 6 }, () => []);
+      const eased = morphProgress >= 1 ? 1 : 1 - Math.pow(1 - morphProgress, 3);
+      // Reuse coordinate buffers; changing systems morphs the existing artwork.
       for (let i = 0; i < points.length; i += 3) {
-        const p = project(points[i], points[i + 1], points[i + 2], radius);
-        const bucket = Math.max(0, Math.min(5, Math.floor((p[2] + 1.5) * 2)));
-        buckets[bucket].push(p);
+        for (let j = 0; j < 3; j++) displayed[i + j] = previousPoints[i + j] + (points[i + j] - previousPoints[i + j]) * eased;
+        const point = project(displayed[i], displayed[i + 1], displayed[i + 2], radius);
+        projected[i] = point[0]; projected[i + 1] = point[1]; projected[i + 2] = point[2];
       }
-      buckets.forEach((bucket, index) => {
-        ctx.globalAlpha = .22 + index * .13;
-        ctx.beginPath();
-        bucket.forEach(p => { const size = chaos ? 1.35 : 1; ctx.rect(p[0], p[1], size, size); });
-        ctx.fill();
-      });
+      const ribbonGradient = ctx.createLinearGradient(cx - radius, cy + radius * .8, cx + radius, cy - radius);
+      ribbonGradient.addColorStop(0, colors.inks[1]);
+      ribbonGradient.addColorStop(.42, colors.inks[0]);
+      ribbonGradient.addColorStop(.78, colors.inks[2]);
+      ribbonGradient.addColorStop(1, colors.inks[0]);
+      ctx.strokeStyle = ribbonGradient;
+      ctx.lineWidth = chaos ? 1.1 : .8;
+      // Short depth-sorted strands create the appearance of layered translucent ink.
+      const strandLength = 48;
+      for (let strand = 0; strand < points.length / 3 - 1; strand += strandLength) {
+        const end = Math.min(strand + strandLength, points.length / 3 - 1);
+        const depth = projected[strand * 3 + 2];
+        ctx.globalAlpha = Math.max(.22, Math.min(.78, .48 + depth * .22));
+        ctx.beginPath(); ctx.moveTo(projected[strand * 3], projected[strand * 3 + 1]);
+        for (let index = strand + 1; index <= end; index++) ctx.lineTo(projected[index * 3], projected[index * 3 + 1]);
+        ctx.stroke();
+      }
+      ctx.fillStyle = colors.inks[0];
       // Highlight a travelling sample along the trajectory, without claiming live sensor data.
       const sample = Math.floor(time * (chaos ? 260 : 100)) % (points.length / 3);
-      const head = project(points[sample * 3], points[sample * 3 + 1], points[sample * 3 + 2], radius);
+      const head = [projected[sample * 3], projected[sample * 3 + 1]];
       ctx.globalAlpha = .13; ctx.beginPath(); ctx.arc(head[0], head[1], 13, 0, Math.PI * 2); ctx.fill();
       ctx.globalAlpha = 1; ctx.beginPath(); ctx.arc(head[0], head[1], 3, 0, Math.PI * 2); ctx.fill();
       if (Math.floor(time * 4) !== Math.floor((time - 1 / 30) * 4) || dirty) {
@@ -227,7 +260,8 @@
       if (!visible || document.hidden) { last = 0; return; }
       const delta = last ? Math.min((now - last) / 1000, .05) : 0;
       if (!last || delta >= 1 / 32 || dirty) {
-        if (!motionPaused && !pointer) { angle += delta * (chaos ? .5 : .095); time += delta; }
+        if (!motionPaused && !pointer) { angle += delta * (chaos ? .45 : .07); time += delta; }
+        morphProgress = motionPaused ? 1 : Math.min(1, morphProgress + delta * 1.2);
         draw(); last = now;
       }
       if (!motionPaused) frame = requestAnimationFrame(tick);
@@ -252,12 +286,14 @@
     $('#rotate-system').addEventListener('click', () => { angle += Math.PI / 4; dirty = true; start(); });
     $('#system-select').addEventListener('change', event => {
       const system = systems[event.target.value];
+      previousPoints = displayed.slice();
       data = integrateAttractor(system);
+      morphProgress = motionPaused ? 1 : 0;
       $('#system-title').textContent = system.title;
       $('#system-equation').textContent = system.equation;
       $('#simulation-index').textContent = `SYS. ${system.index}`;
-      canvas.setAttribute('aria-label', `Interactive three-dimensional ${system.title.replace('The ', '')}. Drag to rotate, or use the rotate button.`);
-      angle = -.45; tilt = -.3; time = 0; dirty = true; start();
+      canvas.setAttribute('aria-label', `Interactive three dimensional ${system.title.replace('The ', '')}. Drag to rotate, or use the rotate button.`);
+      time = 0; dirty = true; start();
     });
     if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
     else addEventListener('resize', resize);
@@ -268,9 +304,41 @@
     }).observe(canvas);
     document.addEventListener('visibilitychange', () => { last = 0; if (!document.hidden) start(); });
     refreshColors(); resize();
-    return { refresh() { refreshColors(); dirty = true; start(); } };
+    return {
+      refresh() { refreshColors(); dirty = true; start(); },
+      collect() {
+        // Render the artwork into a local print. This never uploads canvas data.
+        const print = document.createElement('canvas');
+        print.width = 1600; print.height = 1900;
+        const pen = print.getContext('2d');
+        pen.fillStyle = colors.paper; pen.fillRect(0, 0, print.width, print.height);
+        pen.fillStyle = colors.accent;
+        pen.font = '20px monospace'; pen.fillText('SYED ABDULLAH IMAM / MATHEMATICAL STUDIES', 100, 130);
+        pen.strokeStyle = colors.line; pen.beginPath(); pen.moveTo(100, 162); pen.lineTo(1500, 162); pen.stroke();
+        const picture = { top: 60, bottom: Math.min(height * .76, height - 190) };
+        const ratio = canvas.width / width;
+        const sourceHeight = (picture.bottom - picture.top) * ratio;
+        const destinationHeight = Math.min(1300, sourceHeight / canvas.width * 1400);
+        pen.drawImage(canvas, 0, picture.top * ratio, canvas.width, sourceHeight, 100, 260 + (1250 - destinationHeight) / 2, 1400, destinationHeight);
+        pen.fillStyle = colors.accent; pen.font = 'italic 90px Georgia';
+        pen.fillText($('#system-title').textContent, 100, 1670);
+        pen.font = '22px monospace'; pen.fillText($('#system-equation').textContent, 105, 1727);
+        pen.fillStyle = colors.muted; pen.font = '17px monospace';
+        pen.fillText(`INK: ${root.dataset.ink.toUpperCase()} / AN UNREPEATABLE MOMENT`, 105, 1820);
+        pen.textAlign = 'right'; pen.fillText('SYEDIMAM.WORK', 1500, 1820);
+        print.toBlob(blob => {
+          if (!blob) { notify('Could not save this frame. Please try again.'); return; }
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url; link.download = `syed-imam-${$('#system-select').value}-${root.dataset.ink}.png`;
+          link.click(); setTimeout(() => URL.revokeObjectURL(url), 10000);
+          notify('One small piece of chaos, yours to keep.');
+        }, 'image/png');
+      }
+    };
   }
   scene = createScene();
+  $('#save-art')?.addEventListener('click', () => scene?.collect());
   syncMotion();
   const digit = ['0111110','0000010','0000100','0001000','0010000','0010000','0010000'];
   const digitGrid = $('#digit-grid');
@@ -278,19 +346,15 @@
   $$('[data-filter]').forEach(button => button.addEventListener('click', () => {
     $$('[data-filter]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
     let count = 0;
+    $('.project-grid').classList.toggle('is-filtered', button.dataset.filter !== 'all');
     $$('.project-card').forEach(card => {
       card.hidden = button.dataset.filter !== 'all' && card.dataset.category !== button.dataset.filter;
       if (!card.hidden) { count++; card.classList.add('in-view'); }
     });
     $('#project-count').textContent = `${count} EXPLORATIONS`;
   }));
-  const projects = {
-    dormpapi: { title: 'dormpapi', category: '01 / FULL-STACK ENGINEERING', intro: 'A college-exclusive marketplace that grew from a personal project into a platform serving 500+ users.', heading: 'From idea to infrastructure', details: ['Built the application with Flask, MongoDB, and RESTful APIs.', 'Used AWS S3, Azure, and Cloudflare to support the cloud infrastructure.', 'Set up CI/CD pipelines for automated deployment and reliability.'], tags: ['Flask', 'MongoDB', 'AWS S3', 'Azure', 'Cloudflare'], url: 'https://dormpapi.com/', link: 'Visit dormpapi ↗' },
-    akira: { title: 'Akira', category: '02 / MACHINE LEARNING', intro: 'A handwritten-digit classifier built from first principles, using Python and NumPy instead of an external machine-learning framework.', heading: 'Inside the network', details: ['Implemented a multilayer neural network for MNIST digit classification.', 'Built custom layers and activation functions, with manual forward and backward propagation.', 'Used NumPy, pandas, and Matplotlib to work with data, computation, and visualization.'], tags: ['Python', 'NumPy', 'pandas', 'Matplotlib', 'MNIST'], url: 'https://github.com/Malanaa/akira', link: 'Explore the source ↗' },
-    spot: { title: 'Intelligence in motion', category: '03 / ROBOTICS RESEARCH', intro: 'Autonomous navigation and motion planning for Boston Dynamics Spot, with a focus on assistive applications for older adults.', heading: 'Perception to action', details: ['Working with LiDAR perception and SLAM localization for autonomous movement.', 'Exploring machine-learning models for activity recognition and fall detection.', 'Building Python automation with the Boston Dynamics SDK and PyAutoGUI for scripted movement and rapid prototyping.', 'Contributed to “A Robotic Dog Payload for the Elderly,” presented at IMECE 2024.'], tags: ['Boston Dynamics Spot', 'Python', 'LiDAR', 'SLAM', 'Assistive robotics'], url: 'https://doi.org/10.1115/IMECE2024-138030', link: 'Read the publication ↗' },
-    xr: { title: 'Beyond the screen', category: '04 / EXTENDED REALITY', intro: 'Cross-platform AR/VR research at xREZ Art + Science Lab, connecting real-time physiological signals with immersive interactions.', heading: 'The human becomes an input', details: ['Built Unity experiences in C# with NASA collaboration.', 'Integrated BrainFlow C# bindings to process real-time EEG biosignal streams.', 'Implemented signal-detection pipelines for adaptive AR/VR interaction.', 'Created responsive interfaces with MRTK and OpenXR.'], tags: ['Unity', 'C#', 'BrainFlow', 'EEG', 'MRTK', 'OpenXR'], url: 'https://www.linkedin.com/in/syedabdullahimam/', link: 'Research background ↗' },
-    pysheetsql: { title: 'PySheetSQL', category: '05 / OPEN-SOURCE TOOLING', intro: 'A Python library that brings SQL-like operations to Google Sheets, making spreadsheet data accessible through a familiar query workflow.', heading: 'A small tool for a recurring problem', details: ['Built SQL-like operations on top of the Google Sheets API.', 'Published the library to PyPI with documentation and examples.', 'Focused on data retrieval and query execution for spreadsheet workflows.'], tags: ['Python', 'Google Sheets API', 'PyPI', 'Open source'], url: 'https://github.com/Malanaa/pysheetsql', link: 'Explore the source ↗' }
-  };
+  const projects = window.PORTFOLIO_PROJECTS || {};
+
   const projectDialog = $('#project-dialog');
   const commandDialog = $('#command-dialog');
   function openProject(key) {
@@ -307,12 +371,18 @@
     details.append(heading, list);
     const tags = $('#project-dialog-tags'); tags.replaceChildren();
     project.tags.forEach(tag => { const span = document.createElement('span'); span.textContent = tag; tags.append(span); });
+    $('#project-permalink').href = `projects/${key}/`;
     $('#project-dialog-link').href = project.url;
     $('#project-dialog-link').textContent = project.link;
     projectDialog.showModal();
     projectDialog.scrollTop = 0;
   }
-  $$('[data-project]').forEach(button => button.addEventListener('click', () => openProject(button.dataset.project)));
+  $$('[data-project]').forEach(link => link.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    if (!projects[link.dataset.project] || !projectDialog?.showModal) return;
+    event.preventDefault();
+    openProject(link.dataset.project);
+  }));
   $$('dialog').forEach(dialog => {
     $('[data-close-dialog]', dialog)?.addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', event => {
@@ -332,11 +402,15 @@
     { name: 'Experience', hint: 'SECTION 02', keywords: 'career experience ayoka research', run: () => go('experience') },
     { name: 'About Syed', hint: 'SECTION 03', keywords: 'about skills education', run: () => go('about') },
     { name: 'Get in touch', hint: 'SECTION 04', keywords: 'contact email', run: () => go('contact') },
+    ...(window.PORTFOLIO_NOTES || []).map(note => ({ name: note.name, hint: 'ESSAY', keywords: `${note.name} ${note.topic} writing blog`.toLowerCase(), run: () => { location.href = note.url } })),
+    { name: 'Author profile', hint: 'ABOUT SYED', keywords: 'syed abdullah imam author bio biography', run: () => { location.href = 'about/' } },
     { name: 'Writing', hint: 'READ', keywords: 'writing articles essay blog', run: () => { location.href = 'articles/'; } },
     { name: 'Download résumé', hint: 'PDF ↗', keywords: 'resume résumé cv', run: () => { location.href = 'info/resume_syed_imam.pdf'; } },
     ...Object.entries(projects).map(([key, value]) => ({ name: value.title, hint: 'PROJECT', keywords: `${key} ${value.title} ${value.tags.join(' ')}`.toLowerCase(), run: () => openProject(key) })),
     { name: 'Toggle light / dark', hint: 'APPEARANCE', keywords: 'theme light dark color', run: toggleTheme },
     { name: 'Toggle motion', hint: 'ACCESSIBILITY', keywords: 'pause resume motion animation', run: toggleMotion },
+    { name: 'Change the ink', hint: 'COLOR STUDY', keywords: 'ink palette colors art ember cobalt moss', run: cycleInk },
+    { name: 'Collect an artwork', hint: 'DOWNLOAD PNG', keywords: 'save download export canvas artwork image', run: () => scene?.collect() },
     { name: 'Toggle chaos', hint: 'EXPERIMENT', keywords: 'chaos crazy', run: toggleChaos },
     { name: 'Copy email address', hint: 'CLIPBOARD', keywords: 'email copy contact', run: copyEmail },
     { name: 'Open terminal', hint: 'EXPLORE', keywords: 'terminal cli help', run: () => { $('#terminal-input')?.focus(); } }
@@ -408,7 +482,7 @@
     terminal.scrollTop = terminal.scrollHeight;
   }
   const terminalCommands = {
-    help: () => terminalLine('about       Meet the human\nprojects    Explore the work\nexperience  The trajectory\nskills      Working toolkit\ncontact     Say hello\nresume      Open the PDF résumé\nwriting     Read an essay\nlorenz      Switch to the Lorenz system\nrossler     Switch to the Rössler system\nthomas      Switch to the Thomas system\nchaos       Turn the energy up (or down)\ntheme       Switch light / dark\nmotion      Pause / resume animation\nclear       Clear this terminal\n\nTip: ↑ / ↓ recalls commands. ⌘ / Ctrl K jumps anywhere.'),
+    help: () => terminalLine('about       Meet the human\nprojects    Explore the work\nexperience  The trajectory\nskills      Working toolkit\ncontact     Say hello\nresume      Open the PDF résumé\nwriting     Read an essay\nlorenz      Switch to the Lorenz system\nrossler     Switch to the Rössler system\nthomas      Switch to the Thomas system\nchaos       Turn the energy up (or down)\nink         Change the color palette\ncollect     Save this artwork as a PNG\ntheme       Switch light / dark\nmotion      Pause / resume animation\nclear       Clear this terminal\n\nTip: ↑ / ↓ recalls commands. ⌘ / Ctrl K jumps anywhere.'),
     about: () => terminalLine('Syed Abdullah Imam.\nMathematics + Computer Science @ UNT. Class of 2027.\nI build software and explore the connections between\nintelligent systems, human experiences, and mathematics.'),
     projects: () => {
       terminalLine('Choose an exploration:');
@@ -424,6 +498,8 @@
     },
     writing: () => { location.href = 'articles/'; },
     chaos: () => { toggleChaos(); terminalLine(chaos ? 'Chaos mode enabled. Deterministic ≠ predictable.' : 'Chaos mode disabled. Curiosity remains enabled.'); },
+    ink: () => { cycleInk(); terminalLine(`Now printing in ${root.dataset.ink}.`); },
+    collect: () => { scene?.collect(); terminalLine('Collecting the current mathematical study as a PNG.'); },
     theme: () => { toggleTheme(); terminalLine(`Switched to ${root.dataset.theme} mode.`); },
     motion: () => { toggleMotion(); terminalLine(motionPaused ? 'Motion paused. Take your time.' : 'Motion resumed.'); },
     clear: () => terminal.replaceChildren(),
@@ -452,11 +528,19 @@
     historyIndex = Math.max(0, Math.min(history.length, historyIndex + (event.key === 'ArrowUp' ? -1 : 1)));
     terminalInput.value = history[historyIndex] || '';
   });
-  $('#essay-search')?.addEventListener('input', event => {
-    const query = event.target.value.trim().toLowerCase();
-    let count = 0;
-    $$('[data-essay]').forEach(essay => { essay.hidden = !essay.dataset.essay.includes(query); if (!essay.hidden) count++; });
-    $('#essay-count').textContent = `${count} ${count === 1 ? 'ESSAY' : 'ESSAYS'}`;
-    $('#essay-empty').hidden = count > 0;
-  });
+  const cursor = $('.cursor-orbit');
+  const precisePointer = matchMedia('(pointer: fine)');
+  if (cursor) {
+    $$('.project-visual').forEach(visual => {
+      visual.addEventListener('pointerenter', () => {
+        if (precisePointer.matches && !motionPaused) cursor.classList.add('visible');
+      });
+      visual.addEventListener('pointerleave', () => cursor.classList.remove('visible'));
+      visual.addEventListener('pointermove', event => {
+        cursor.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
+      });
+    });
+    document.addEventListener('scroll', () => cursor.classList.remove('visible'), { passive: true });
+  }
+
 })();
