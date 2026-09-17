@@ -48,11 +48,10 @@
       button.dataset.noteTitle = title
       button.setAttribute('aria-pressed', String(selected))
       button.setAttribute('aria-label', `${selected ? 'Remove saved' : 'Save'} ${title}`)
-      button.firstChild.textContent = selected ? '♥ ' : '♡ '
-      button.querySelector('span').textContent = selected ? 'Saved' : 'Save for later'
+      button.querySelector('span').textContent = selected ? 'Saved' : button.closest('.note-card') ? 'Save' : 'Save for later'
     })
     const savedFilter = $('[data-note-filter="saved"]')
-    if (savedFilter) savedFilter.textContent = `Saved ♡ ${saved.size}`
+    if (savedFilter) savedFilter.textContent = `Saved ${saved.size}`
   }
   $$('[data-save-note]').forEach(button => button.addEventListener('click', () => {
     const slug = button.dataset.saveNote

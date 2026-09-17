@@ -405,7 +405,7 @@
     ...(window.PORTFOLIO_NOTES || []).map(note => ({ name: note.name, hint: 'ESSAY', keywords: `${note.name} ${note.topic} writing blog`.toLowerCase(), run: () => { location.href = note.url } })),
     { name: 'Author profile', hint: 'ABOUT SYED', keywords: 'syed abdullah imam author bio biography', run: () => { location.href = 'about/' } },
     { name: 'Writing', hint: 'READ', keywords: 'writing articles essay blog', run: () => { location.href = 'articles/'; } },
-    { name: 'Download résumé', hint: 'PDF ↗', keywords: 'resume résumé cv', run: () => { location.href = 'info/resume_syed_imam.pdf'; } },
+    { name: 'Download résumé', hint: 'PDF', keywords: 'resume résumé cv', run: () => { location.href = 'info/resume_syed_imam.pdf'; } },
     ...Object.entries(projects).map(([key, value]) => ({ name: value.title, hint: 'PROJECT', keywords: `${key} ${value.title} ${value.tags.join(' ')}`.toLowerCase(), run: () => openProject(key) })),
     { name: 'Toggle light / dark', hint: 'APPEARANCE', keywords: 'theme light dark color', run: toggleTheme },
     { name: 'Toggle motion', hint: 'ACCESSIBILITY', keywords: 'pause resume motion animation', run: toggleMotion },
@@ -487,14 +487,14 @@
     projects: () => {
       terminalLine('Choose an exploration:');
       Object.entries(projects).forEach(([key, project]) => {
-        const line = document.createElement('p'); const button = document.createElement('button'); button.textContent = `↗ ${project.title}`; button.className = 'accent'; button.addEventListener('click', () => openProject(key)); line.append(button); terminal.append(line);
+        const line = document.createElement('p'); const button = document.createElement('button'); button.textContent = project.title; button.className = 'accent'; button.addEventListener('click', () => openProject(key)); line.append(button); terminal.append(line);
       });
     },
     experience: () => { terminalLine('Ayoka · UNT Student Investment Group · xREZ · CRA REU · UNT Biomedical Engineering\nOpening the full trajectory…'); go('experience'); },
     skills: () => terminalLine('BUILD     Python, C/C++, TypeScript, JavaScript, C#, Java, SQL\nSHIP      Docker, Kubernetes, AWS, Azure, GCP, Cloudflare\nEXPLORE   TensorFlow, OpenCV, NumPy, Unity, BrainFlow, OpenXR'),
     contact: () => { terminalLine('syednorthtexas@gmail.com\nGitHub: github.com/Malanaa\nLinkedIn: linkedin.com/in/syedabdullahimam'); },
     resume: () => {
-      const line = document.createElement('p'); const link = document.createElement('a'); link.href = 'info/resume_syed_imam.pdf'; link.target = '_blank'; link.rel = 'noopener'; link.textContent = 'Open the current résumé ↗'; line.append(link); terminal.append(line);
+      const line = document.createElement('p'); const link = document.createElement('a'); link.href = 'info/resume_syed_imam.pdf'; link.target = '_blank'; link.rel = 'noopener'; link.textContent = 'Open the current résumé'; line.append(link); terminal.append(line);
     },
     writing: () => { location.href = 'articles/'; },
     chaos: () => { toggleChaos(); terminalLine(chaos ? 'Chaos mode enabled. Deterministic ≠ predictable.' : 'Chaos mode disabled. Curiosity remains enabled.'); },

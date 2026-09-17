@@ -17,7 +17,7 @@
       "Cloudflare"
     ],
     "url": "https://dormpapi.com/",
-    "link": "Visit dormpapi ↗"
+    "link": "Visit dormpapi"
   },
   "akira": {
     "title": "Akira",
@@ -37,7 +37,7 @@
       "MNIST"
     ],
     "url": "https://github.com/Malanaa/akira",
-    "link": "Explore the source ↗"
+    "link": "Explore the source"
   },
   "spot": {
     "title": "Intelligence in motion",
@@ -58,7 +58,7 @@
       "Assistive robotics"
     ],
     "url": "https://doi.org/10.1115/IMECE2024-138030",
-    "link": "Read the publication ↗"
+    "link": "Read the publication"
   },
   "xr": {
     "title": "Beyond the screen",
@@ -80,7 +80,7 @@
       "OpenXR"
     ],
     "url": "https://www.linkedin.com/in/syedabdullahimam/",
-    "link": "Research background ↗"
+    "link": "Research background"
   },
   "pysheetsql": {
     "title": "PySheetSQL",
@@ -99,6 +99,6 @@
       "Open source"
     ],
     "url": "https://github.com/Malanaa/pysheetsql",
-    "link": "Explore the source ↗"
+    "link": "Explore the source"
   }
 }

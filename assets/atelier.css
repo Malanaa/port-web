@@ -57,8 +57,6 @@ body::after {
 .hero h1.art-title { font-size: clamp(4.5rem, 7.4vw, 7.8rem); letter-spacing: -.075em; line-height: .91; white-space: normal; font-weight: 500; }
 .art-title>span { display: block; }
 .art-title em { font-family: var(--serif); font-size: 1.23em; font-weight: 400; letter-spacing: -.045em; line-height: 1.04; display: block; position: relative; white-space: nowrap; color: var(--accent); margin-top: 6px; }
-.title-star { display: inline-block; font-size: .32em; position: relative; top: -.48em; padding-left: 3px; animation: turn-star 35s linear infinite; transform-origin: 53% 40%; }
-@keyframes turn-star { to { transform: rotate(360deg); } }
 .hero-description { margin-top: 33px; font-size: 1.45rem; line-height: 1.35; letter-spacing: -.035em; }
 .hero-description em { font-family: var(--serif); font-style: italic; font-size: 1.3em; color: var(--text); }
 .hero-detail { max-width: 360px; font-size: 1rem; line-height: 1.7; margin-top: 14px; }
@@ -93,7 +91,6 @@ body::after {
 .art-save:hover { border-bottom-color: var(--accent); }
 .art-margin-note { position: absolute; right: -22px; top: 42%; font-size: .75rem; writing-mode: vertical-rl; letter-spacing: .06em; opacity: .6; }
 .chaos-active .simulation-panel { background: none; }
-.chaos-active .title-star { animation-duration: 8s; }
 .discipline-band { transform: rotate(-2deg); margin: 35px -2% 20px; border: 0; background: var(--text); color: var(--bg); }
 .marquee-track { animation-duration: 38s; }
 .marquee-track>span { font-family: var(--serif); font-style: italic; font-size: 2.4rem; padding-block: 8px; }
@@ -334,7 +331,7 @@ body::after {
   .writing-entry h2 { font-size: 2.4rem; }
   .article-body>p { font-size: 1.0625rem; }
 }
-@media(prefers-reduced-motion:reduce) { .cursor-orbit { display: none; }.title-star{animation:none;} }
+@media(prefers-reduced-motion:reduce) { .cursor-orbit { display: none; } }
 @media print { body::after,.cursor-orbit,.art-save { display:none; }.project-card:nth-child(2),.project-card:nth-child(4){margin-top:0}.project-visual,.toolbox,.mini-code{transform:none!important}.experience-section{background:white;color:black;--muted:#333;--accent:#333}.hero h1.art-title{font-size:65px}.art-title em{font-size:70px}.section{padding-block:30px}.section h2{font-size:38px} }
 
 .simulation-top,.simulation-label,.simulation-coordinate,.simulation-controls,.simulation-hint,.art-margin-note,.art-save{z-index:1}.simulation-hint,.art-margin-note{pointer-events:none}
