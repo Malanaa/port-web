@@ -1,0 +1,47 @@
+[
+  {
+    "title": "Adaptive Tile Allocation and Signed Clipping in Qwen2.5",
+    "year": 2026,
+    "url": "https://github.com/Malanaa/research/blob/main/papers/adaptive-tile-allocation-and-signed-clipping-in-qwen2.5/adaptive-tile-allocation-and-signed-clipping-in-qwen2.5.pdf"
+  },
+  {
+    "title": "Quality and Latency of Capped Feed-Forward Routing in OPT-350M",
+    "year": 2026,
+    "url": "https://github.com/Malanaa/research/blob/main/papers/quality-and-latency-of-capped-feed-forward-routing-in-opt-350m/quality-and-latency-of-capped-feed-forward-routing-in-opt-350m.pdf"
+  },
+  {
+    "title": "Capped Feed-Forward Routing with Causal Compute Budgets",
+    "year": 2026,
+    "url": "https://github.com/Malanaa/research/blob/main/papers/capped-feed-forward-routing-with-causal-compute-budgets/capped-feed-forward-routing-with-causal-compute-budgets.pdf"
+  },
+  {
+    "title": "Exact Group Skipping in ReGLU with Shared Convex Gates",
+    "year": 2026,
+    "url": "https://github.com/Malanaa/research/blob/main/papers/exact-group-skipping-in-reglu-with-shared-convex-gates/exact-group-skipping-in-reglu-with-shared-convex-gates.pdf"
+  },
+  {
+    "title": "Elastic Verified Inference: Systems and Reproducibility Report",
+    "year": 2026,
+    "url": "https://github.com/Malanaa/research/blob/main/reports/elastic-verified-inference-systems-and-reproducibility-report/elastic-verified-inference-systems-and-reproducibility-report.pdf"
+  },
+  {
+    "title": "Elastic Verified Inference on Qwen2.5-0.5B: A Cost-Frontier Study of Sparse SwiGLU Drafts",
+    "year": 2026,
+    "url": "https://github.com/Malanaa/research/blob/main/papers/elastic-verified-inference-on-qwen2.5-0.5b-a-cost-frontier-study-of-sparse-swiglu-drafts/elastic-verified-inference-on-qwen2.5-0.5b-a-cost-frontier-study-of-sparse-swiglu-drafts.pdf"
+  },
+  {
+    "title": "A Simple Contextual Correction to Neural Scaling",
+    "year": 2026,
+    "url": "https://github.com/Malanaa/research/blob/main/papers/a-simple-contextual-correction-to-neural-scaling/a-simple-contextual-correction-to-neural-scaling.pdf"
+  },
+  {
+    "title": "NeuroStreamLab: Hardware-Free Real-Time BCI Development and EEG Replay Robustness",
+    "year": 2026,
+    "url": "https://github.com/Malanaa/higgings/blob/master/paper/main.pdf"
+  },
+  {
+    "title": "A Robotic Dog Payload for the Elderly",
+    "year": 2024,
+    "url": "https://doi.org/10.1115/IMECE2024-138030"
+  }
+]

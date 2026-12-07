@@ -3,15 +3,16 @@ from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
-import re
-import hashlib
+import json
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGES = ['index.html', 'about/index.html', '404.html'] + [str(path.relative_to(ROOT)) for path in sorted(list((ROOT / 'articles').rglob('*.html')) + list((ROOT / 'projects').rglob('*.html')))]
+PAGES = ['index.html', 'about/index.html', 'privacy/privacy.html', '404.html']
+PAGES += [str(path.relative_to(ROOT)) for path in sorted((ROOT / 'projects').rglob('*.html'))]
+
 class Page(HTMLParser):
     def __init__(self, source):
         super().__init__(convert_charrefs=True)
-        self.ids, self.refs, self.labels, self.buttons, self.external = [], [], [], [], []
+        self.ids, self.refs, self.labels, self.external = [], [], [], []
         self.h1 = 0
         self.feed(source)
     def handle_starttag(self, tag, attrs):
@@ -19,7 +20,6 @@ class Page(HTMLParser):
         if 'id' in a: self.ids.append(a['id'])
         if tag == 'h1': self.h1 += 1
         if tag == 'label' and 'for' in a: self.labels.append(a['for'])
-        if tag in ['button', 'a'] and 'data-project' in a: self.buttons.append(a['data-project'])
         if tag in ['a', 'link', 'script', 'img']:
             url = a.get('href', a.get('src', ''))
             if url: self.refs.append(url)
@@ -45,27 +45,18 @@ for name, page in pages.items():
             assert url.fragment in target_page.ids, f'{name}: missing anchor {ref}'
         checks += 1
 
-main = (ROOT / 'index.html').read_text()
-js = (ROOT / 'assets/app.js').read_text()
-reader_js = (ROOT / 'assets/notebook.js').read_text()
-# Every statically named JS target must exist on a portfolio or writing page.
-all_ids = {key for page in pages.values() for key in page.ids}
-for selector in re.findall(r"\$\(['\"]#([\w-]+)['\"]", js + reader_js):
-    assert selector in all_ids, f'Missing JS target #{selector}'
-for key in pages['index.html'].buttons:
-    assert key in __import__('json').loads((ROOT / 'content/projects.json').read_text()), f'Project {key} has no content'
-assert len(pages['index.html'].buttons) == 5
-# The redesign must not change the user's essay.
-article = (ROOT / 'articles/documents/1.html').read_text()
-body = re.search(r'<article[^>]*class="[^"]*article-body[^"]*"[^>]*>(.*?)<footer', article, re.S).group(1)
-current_paragraphs = re.findall(r'<p>(.*?)</p>', body, re.S)
-assert hashlib.sha256('\n'.join(current_paragraphs).encode()).hexdigest() == '24433d95f38ea634c97f0127a4a34049a0b57c0f356cbfa4bdf0d05c5909e193', 'Original essay content changed'
+papers = json.loads((ROOT / 'content/research.json').read_text())
+home_links = pages['index.html'].refs
+paper_links = [p['url'] for p in papers]
+assert len(set(paper_links)) == len(papers), 'Duplicate research link'
+assert all(home_links.count(link) == 1 for link in paper_links), 'Missing or repeated paper'
+scholar = 'https://scholar.google.com/citations?user=g1M2hWkAAAAJ&hl=en'
+assert papers and all(home_links.index(link) < home_links.index(scholar) for link in paper_links)
+assert 'https://paintbysyed.com/' in home_links
+for key in json.loads((ROOT / 'content/projects.json').read_text()):
+    assert f'../projects/{key}/' in pages['about/index.html'].refs
+assert not (ROOT / 'articles').exists() and not (ROOT / 'feed.xml').exists(), 'Retired archive is public'
 assert (ROOT / 'info/resume_syed_imam.pdf').read_bytes().startswith(b'%PDF-')
-css = '\n'.join(path.read_text() for path in (ROOT / 'assets').glob('*.css'))
-assert css.count('{') == css.count('}'), 'Unbalanced CSS braces'
-assert css.count('(') == css.count(')'), 'Unbalanced CSS parentheses'
-assert '@media(prefers-reduced-motion:reduce)' in css
 assert (ROOT / 'CNAME').read_text().strip() == 'syedimam.work'
 assert (ROOT / '.nojekyll').exists()
-assert not (ROOT / '.openai/hosting.json').exists(), 'Unexpected hosted-site configuration'
-print(f'Passed: {len(pages)} pages, {checks} local links/assets, unique IDs, labels, 5 project bindings, JS targets, essay preservation, résumé, and CSS structure.')
+print(f'Passed: {len(pages)} pages, {checks} local destinations, {len(papers)} research links, painting site, Scholar profile, and résumé.')

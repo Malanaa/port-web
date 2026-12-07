@@ -2,11 +2,11 @@
   "name": "syed-imam-portfolio",
   "version": "2.0.0",
   "private": true,
-  "description": "An experimental, dependency-free static portfolio for Syed Abdullah Imam, served directly by GitHub Pages.",
+  "description": "Personal site and research by Syed Abdullah Imam.",
   "scripts": {
     "dev": "python3 -m http.server 5173 --bind 127.0.0.1",
     "build": "node scripts/generate.mjs && node scripts/build.mjs",
-    "check": "node --check assets/app.js && node --check assets/notebook.js && node --check scripts/generate.mjs && node --check scripts/build.mjs && python3 scripts/validate.py && node scripts/check-attractors.mjs && python3 scripts/check-seo.py",
+    "check": "node --check scripts/generate.mjs && node --check scripts/build.mjs && python3 scripts/validate.py && python3 scripts/check-seo.py",
     "generate": "node scripts/generate.mjs"
   }
 }
